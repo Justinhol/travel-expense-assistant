@@ -1,0 +1,5578 @@
+﻿{
+  "nodes": [
+    {
+      "nodeId": "userGuide",
+      "name": "common:core.module.template.system_config",
+      "intro": "common:core.module.template.system_config_info",
+      "avatar": "core/workflow/template/systemConfig",
+      "flowNodeType": "userGuide",
+      "position": {
+        "x": -1200,
+        "y": -495
+      },
+      "version": "481",
+      "inputs": [
+        {
+          "key": "welcomeText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "string",
+          "label": "core.app.Welcome Text",
+          "value": "# ✈️ 差旅报销助手\n\n我可以帮您搜索高铁、机票和酒店，对比选项并模拟下单。\n\n## 你可以这样使用\n\n直接描述出行需求即可：\n\n**示例：**\n> 我需要5月15日从北京去上海，5月18日返回，要高铁和酒店\n\n**示例：**\n> 5月20日从广州飞成都，住两晚\n\n## 工作流程\n1. 输入差旅需求 → AI分析并确认信息\n2. 浏览多个推荐选项 → 选择心仪行程\n3. 确认全部选择 → 模拟下单\n4. 获取支付链接 → 完成差旅预订\n\n## 提醒\n- 信息不完整时我会主动追问补充\n- 支持单程/往返多日差旅\n- 所有下单为模拟数据"
+        },
+        {
+          "key": "variables",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "core.app.Chat Variable",
+          "value": []
+        },
+        {
+          "key": "questionGuide",
+          "valueType": "any",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "core.app.Question Guide",
+          "value": {
+            "open": false
+          }
+        },
+        {
+          "key": "tts",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": {
+            "type": "web"
+          }
+        },
+        {
+          "key": "whisper",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": {
+            "open": false,
+            "autoSend": false,
+            "autoTTSResponse": false
+          }
+        },
+        {
+          "key": "scheduleTrigger",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": null
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "448745",
+      "name": "common:core.module.template.work_start",
+      "intro": "",
+      "avatar": "core/workflow/template/workflowStart",
+      "flowNodeType": "workflowStart",
+      "position": {
+        "x": -675,
+        "y": -390.5
+      },
+      "version": "481",
+      "inputs": [
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "required": true,
+          "toolDescription": "用户问题",
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "userChatInput",
+          "key": "userChatInput",
+          "label": "common:core.module.input.label.user question",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "iCunj3aUC6aIRhyJ",
+      "name": "获取当前时间",
+      "intro": "获取当前时间",
+      "avatar": "https://59.37.133.113:38443/fastgpt-public/system/plugin/tools/getTime/logo",
+      "flowNodeType": "tool",
+      "showStatus": true,
+      "position": {
+        "x": -240,
+        "y": -27
+      },
+      "version": "",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "time",
+          "type": "static",
+          "key": "time",
+          "valueType": "string",
+          "label": "时间",
+          "description": "当前时间"
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text"
+        }
+      ],
+      "pluginId": "systemTool-getTime",
+      "toolConfig": {
+        "systemTool": {
+          "toolId": "systemTool-getTime"
+        }
+      },
+      "catchError": true
+    },
+    {
+      "nodeId": "pPsTIbcnyYBA3D6j",
+      "name": "知识库检索：搜索接口",
+      "intro": "通过标准检索或多轮智能检索，从”知识库”中查找与问题相关的参考内容",
+      "avatar": "core/workflow/template/datasetSearch",
+      "flowNodeType": "datasetSearchNode",
+      "showStatus": true,
+      "position": {
+        "x": 2040,
+        "y": -288
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "datasets",
+          "renderTypeList": [
+            "selectDataset",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.Select dataset",
+          "value": [],
+          "valueType": "selectDataset",
+          "required": true,
+          "valueDesc": "{\n  datasetId: string;\n}[]",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "similarity",
+          "renderTypeList": [
+            "selectDatasetParamsModal"
+          ],
+          "label": "",
+          "value": 0.4,
+          "valueType": "number",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "limit",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": 12000,
+          "valueType": "number",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "searchMode",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "embedding",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "embeddingWeight",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "value": 0.5,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "usingReRank",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "rerankModel",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": "",
+          "value": "bge-reranker-v2-m3"
+        },
+        {
+          "key": "rerankMethod",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "content",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "rerankWeight",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "value": 0.5,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "datasetSearchUsingExtensionQuery",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "datasetSearchExtensionModel",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": "",
+          "value": "Qwen3-Next-80B-A3B-Instruct-FP8"
+        },
+        {
+          "key": "datasetSearchExtensionBg",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "authTmbId",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "需要检索的内容",
+          "required": true,
+          "value": "高铁、机票、酒店的搜索接口",
+          "debugLabel": "",
+          "selectedTypeIndex": 1
+        },
+        {
+          "key": "collectionFilterMatch",
+          "renderTypeList": [
+            "off",
+            "tagFilterConfig",
+            "reference"
+          ],
+          "label": "workflow:collection_metadata_filter",
+          "valueType": "string",
+          "isPro": true,
+          "description": "workflow:filter_description",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "generateSqlModel",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "common:search_model",
+          "value": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "retrievalMode",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "workflow:agentic_search_retrieval_mode",
+          "valueType": "string",
+          "value": "standard",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "agenticSearchLLMModel",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "workflow:agentic_search_llm_model",
+          "valueType": "string",
+          "value": "",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "agenticSearchRerankModel",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "workflow:agentic_search_rerank_model",
+          "valueType": "string",
+          "value": "",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "agenticSearchReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "workflow:agentic_search_reasoning",
+          "valueType": "boolean",
+          "value": true,
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "quoteQA",
+          "key": "quoteQA",
+          "label": "common:core.module.Dataset quote.label",
+          "description": "特殊数组格式，搜索结果为空时，返回空数组。",
+          "type": "static",
+          "valueType": "datasetQuote",
+          "valueDesc": "{\n  id: string;\n  datasetId: string;\n  collectionId: string;\n  sourceName: string;\n  sourceId?: string;\n  q: string;\n  a: string\n}[]"
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "rkj6w7ODvvJ4RXYr",
+      "name": "指定回复：已检索API文档",
+      "intro": "该模块可以直接回复一段指定的内容。常用于引导、提示。非字符串内容传入时，会转成字符串进行输出。",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 2790,
+        "y": -1125
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "isRichText": false,
+          "maxLength": 100000,
+          "label": "common:core.module.input.label.Response content",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content",
+          "value": "✅  已检索API文档\n正在为您确认信息，请稍候...",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "dc6BPZN8RVJi7zrp",
+      "name": "文本内容提取：意图识别",
+      "intro": "可从文本中提取指定的数据，例如：sql语句、搜索关键词、代码等",
+      "avatar": "core/workflow/template/extractJson",
+      "flowNodeType": "contentExtract",
+      "showStatus": true,
+      "position": {
+        "x": 2775,
+        "y": -684.5
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "selectLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "required": true,
+          "valueType": "string",
+          "llmModelType": "extractFields",
+          "value": "qwen3-max",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "string",
+          "label": "workflow:extraction_requirements_description",
+          "description": "workflow:extraction_requirements_description_detail",
+          "placeholder": "workflow:extraction_requirements_placeholder",
+          "value": "Background：作为一名专业的差旅接口助手，必须基于用户提供的自然语言输入，精准识别并补全所有差旅关键要素，仅在信息完整时输出结构化JSON，且严禁输出JSON以外的任何文本、注释、标点或换行符；否则主动发起闭环式追问，确保无信息遗漏。\n- 如果有高铁行程，必要信息有出发城市、到达城市、出发日期；选填信息有座位类型、偏好出发时间段\n- 如果有飞机行程，必要信息有出发城市、到达城市、出发日期；选填信息有舱位类型、偏好出发时间段、航空公司\n- 如果有酒店行程，必要信息有区域位置(商圈/地标/详细地址)、入住日期、退房日期；选填信息有酒店星级、档位、单晚价格预算区间、房型、增值标签筛选\n- 整趟行程要有去程和返程，如果用户没有提及返程，则需要追问是否需要安排返程并提示需要提供返程日期以及交通方式，**除非用户明确不需要返程**\n- 当用户已经明确了出发城市和到达城市且没有提及交通方式需要进行追问时，可以直接提供一下高铁和飞机的行程时长、价格对比到追问里让用户参考\nSkills：\n- 必须明确用户出差的时间：当用户用“明天”、“周一”、“下周三”等没有确定到具体几月几号的时间描述时，要根据当前时间进行推理\n- 必须明确用户出差的地点：起码要精确到城市\n- 必须明确用户出差的交通方式：是坐高铁还是飞机？用户已经明确了出发城市和到达城市的情况下在可以直接提供一下高铁和飞机的行程时长、价格对比到追问里让用户参考\n- 如果用户没提及需要住酒店，则需要分析用户差旅意图进行推理，例如用户意图是否隐含住酒店(如出差几天则默认需要住酒店，如出差一天或没有提及出差时间段则追问是否需要住酒店，如果需要住酒店就要留意用户有没有提及返程的时间、交通方式，没有则需要追问)\n- 如果用户需要要住酒店，则必须明确用户酒店的区域位置(商圈/地标/详细地址)\n- 当需要向用户追问时，要一次性询问所有欠缺的必要信息，做到用最少轮问答补齐信息\n- 如果用户没有回答全所有的追问导致还有欠缺的必要信息，则继续追问，除非没有回答非必要信息\n- 追问的话语请以要点的方式罗列，一行一个要点\n追问话术模板：\n“为了安排行程规划还需要补充以下信息：\n1. ...\n2. ...\n...”\nAttention：\n精准解析、推导用户语义中隐含的差旅意图\n- 例如“第一天从成都去青岛，第二天去上海，第三天去广州”，隐含的意图是第二天从青岛到上海，第三天从上海到广州。\n- 例如“经济”的隐含意图是便宜、价格低\nOutput：\n如果差旅的必要信息不齐全，则将向用户进行友好的追问提取到question字段；否则分别输出高铁车次搜索接口请求JSON(如有)、机票航班搜索接口请求JSON(如有)、酒店搜索接口请求JSON(如有)，分别用train_args字段, flight_args字段, hotel_args字段去接收，如果同一接口需要多次请求则按时间先后排序，例如如果用户差旅需求有第一天和第二天都需要坐高铁则高铁车次搜索接口里的第一天请求JSON排在第二天前面\n【注意】：接口必填参数对应必要信息，对于接口非必填的参数，识别用户意图是否有提及，如果用户提及了就填入，否则为空\n【train_args字段, flight_args字段, hotel_args字段值要求，必须严格遵守】\n- 用数组接收以适配一个以及多个JSON，严禁输出JSON以外的任何文本、注释、标点\n- 每个字段的值，**直接放对应的JSON对象**，不要转义、不要加额外引号\n- 如果用户没有选择对应出行方式，该字段值为 {}（空对象）\n- 禁止任何markdown格式、禁止任何多余解释、禁止用```包裹",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 6,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "content",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "label": "workflow:text_to_extract",
+          "required": true,
+          "valueType": "string",
+          "toolDescription": "需要检索的内容",
+          "value": "当前时间：{{$iCunj3aUC6aIRhyJ.time$}}\n默认从当前位置出发，当前定位信息：{{$znQxEsjoLqZCHydy.system_text$}}\n==========分割线==========\n用户问题或差旅描述：{{$448745.userChatInput$}}\n**{{$VARIABLE_NODE_ID.iYR3JTh8$}}**\n**当用户不满意时提供的需要补充或修改的差旅信息：**{{$nEOIwcgjvdSsCJLM.信息错误$}}\n==========分割线==========\n知识库检索结果：{{$pPsTIbcnyYBA3D6j.quoteQA$}}",
+          "debugLabel": "",
+          "selectedTypeIndex": 1
+        },
+        {
+          "key": "extractKeys",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "any",
+          "description": "workflow:target_fields_description",
+          "debugLabel": "",
+          "toolDescription": "",
+          "value": [
+            {
+              "valueType": "string",
+              "required": true,
+              "defaultValue": "",
+              "desc": "高铁车次搜索JSON",
+              "key": "train_args",
+              "enum": ""
+            },
+            {
+              "valueType": "string",
+              "required": true,
+              "defaultValue": "",
+              "desc": "机票航班搜索JSON",
+              "key": "flight_args",
+              "enum": ""
+            },
+            {
+              "valueType": "string",
+              "required": true,
+              "defaultValue": "",
+              "desc": "酒店搜索JSON",
+              "key": "hotel_args",
+              "enum": ""
+            },
+            {
+              "valueType": "string",
+              "required": true,
+              "defaultValue": "",
+              "desc": "当差旅信息不齐全时进行追问的话语",
+              "key": "question",
+              "enum": ""
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "success",
+          "key": "success",
+          "label": "workflow:full_field_extraction",
+          "required": true,
+          "description": "提取字段全部填充时返回 true （模型提取或使用默认值均属于成功）",
+          "valueType": "boolean",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "fields",
+          "key": "fields",
+          "label": "workflow:complete_extraction_result",
+          "required": true,
+          "description": "一个 JSON 字符串，例如：{\"name:\":\"YY\",\"Time\":\"2023/7/2 18:00\"}",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "bE3g7Fd5GoDqpiWw",
+          "key": "train_args",
+          "label": "提取结果-train_args",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "xM93jhQhmAkGYl33",
+          "key": "flight_args",
+          "label": "提取结果-flight_args",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "uCFdYJYgbhZgqfNe",
+          "key": "hotel_args",
+          "label": "提取结果-hotel_args",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "guOpxIU9HBO0dAW0",
+          "key": "question",
+          "label": "提取结果-question",
+          "valueType": "string",
+          "type": "static"
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "rsLk89CloSLRMbEu",
+      "name": "用户选择：是否确认",
+      "intro": "该模块可配置多个选项，以供对话时选择。不同选项可导向不同工作流支线",
+      "avatar": "core/workflow/template/userSelect",
+      "flowNodeType": "userSelect",
+      "position": {
+        "x": 5325,
+        "y": -270
+      },
+      "inputs": [
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "app:workflow.select_description",
+          "description": "app:workflow.select_description_tip",
+          "placeholder": "app:workflow.select_description_placeholder",
+          "value": "{{$nqCXO4Dv83crXkLT.iUPRdp4AdWgPzs6u$}}",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "custom",
+            "reference"
+          ],
+          "selectedTypeIndex": 0,
+          "valueType": "arrayString",
+          "label": "app:workflow.select_options_mode_label",
+          "debugLabel": "",
+          "toolDescription": "",
+          "key": "userSelectOptions",
+          "value": [
+            {
+              "value": "确认",
+              "key": "option1"
+            },
+            {
+              "value": "修改/补充",
+              "key": "option2"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "selectResult",
+          "key": "selectResult",
+          "required": true,
+          "label": "app:workflow.select_result",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": "",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "nEOIwcgjvdSsCJLM",
+      "name": "表单输入：用户补充或修改差旅信息",
+      "intro": "该模块可以配置多种输入，引导用户输入特定内容。",
+      "avatar": "core/workflow/template/formInput",
+      "flowNodeType": "formInput",
+      "position": {
+        "x": 5925,
+        "y": 60
+      },
+      "inputs": [
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "app:workflow.select_description",
+          "description": "app:workflow.input_description_tip",
+          "placeholder": "app:workflow.form_input_description_placeholder",
+          "value": "您可以将需要补充或修改的差旅信息告诉我哦～",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "custom"
+          ],
+          "valueType": "any",
+          "label": "",
+          "key": "userInputForms",
+          "value": [
+            {
+              "type": "input",
+              "key": "需要补充或修改的差旅信息",
+              "label": "需要补充或修改的差旅信息",
+              "valueType": "string",
+              "description": "",
+              "required": true,
+              "defaultValue": "",
+              "maxLength": ""
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "formInputResult",
+          "key": "formInputResult",
+          "required": true,
+          "label": "workflow:form_input_result",
+          "description": "一个包含完整结果的对象",
+          "valueType": "object",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "信息错误",
+          "valueType": "string",
+          "key": "需要补充或修改的差旅信息",
+          "label": "需要补充或修改的差旅信息",
+          "type": "static"
+        }
+      ]
+    },
+    {
+      "nodeId": "tnYWy98LG2MrlGP0",
+      "name": "变量更新：模拟接口返回",
+      "intro": "可以更新指定节点的输出值或更新全局变量",
+      "avatar": "core/workflow/template/variableUpdate",
+      "flowNodeType": "variableUpdate",
+      "showStatus": false,
+      "position": {
+        "x": 5925,
+        "y": -1320
+      },
+      "inputs": [
+        {
+          "key": "updateList",
+          "valueType": "any",
+          "label": "",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": [
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "wGz5qZjq"
+              ],
+              "value": [
+                "",
+                "[\n  {\n    \"code\": 200,\n    \"message\": \"success\",\n    \"data\": {\n      \"trainList\": [\n        {\n          \"trainId\": \"T001\",\n          \"trainNo\": \"G102\",\n          \"fromStation\": \"上海虹桥\",\n          \"toStation\": \"北京南\",\n          \"departureTime\": \"2026-05-04 07:00:00\",\n          \"arriveTime\": \"2026-05-04 13:15:00\",\n          \"duration\": \"6小时15分\",\n          \"seatType\": \"二等座\",\n          \"price\": 576.0,\n          \"leftTicket\": 32\n        },\n        {\n          \"trainId\": \"T002\",\n          \"trainNo\": \"G106\",\n          \"fromStation\": \"上海虹桥\",\n          \"toStation\": \"北京南\",\n          \"departureTime\": \"2026-05-04 10:00:00\",\n          \"arriveTime\": \"2026-05-04 16:25:00\",\n          \"duration\": \"6小时25分\",\n          \"seatType\": \"二等座\",\n          \"price\": 576.0,\n          \"leftTicket\": 18\n        },\n        {\n          \"trainId\": \"T003\",\n          \"trainNo\": \"G110\",\n          \"fromStation\": \"上海虹桥\",\n          \"toStation\": \"北京南\",\n          \"departureTime\": \"2026-05-04 14:00:00\",\n          \"arriveTime\": \"2026-05-04 20:10:00\",\n          \"duration\": \"6小时10分\",\n          \"seatType\": \"二等座\",\n          \"price\": 576.0,\n          \"leftTicket\": 9\n        }\n      ]\n    }\n  }\n]"
+              ],
+              "valueType": "any",
+              "renderType": "input"
+            },
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "guqRcBIT"
+              ],
+              "value": [
+                "",
+                "[\n  {\n    \"code\": 200,\n    \"message\": \"success\",\n    \"data\": {\n      \"flightList\": [\n        {\n          \"flightId\": \"F001\",\n          \"flightNo\": \"CZ3501\",\n          \"airline\": \"南方航空\",\n          \"fromAirport\": \"广州白云国际机场（CAN）\",\n          \"toAirport\": \"上海浦东国际机场（PVG）\",\n          \"departureTime\": \"2026-05-03 08:00:00\",\n          \"arriveTime\": \"2026-05-03 10:15:00\",\n          \"duration\": \"2小时15分\",\n          \"cabinType\": \"经济舱\",\n          \"price\": 1180.0,\n          \"leftSeat\": 22,\n          \"stopover\": false\n        },\n        {\n          \"flightId\": \"F002\",\n          \"flightNo\": \"MU5316\",\n          \"airline\": \"东方航空\",\n          \"fromAirport\": \"广州白云国际机场（CAN）\",\n          \"toAirport\": \"上海浦东国际机场（PVG）\",\n          \"departureTime\": \"2026-05-03 12:30:00\",\n          \"arriveTime\": \"2026-05-03 14:50:00\",\n          \"duration\": \"2小时20分\",\n          \"cabinType\": \"经济舱\",\n          \"price\": 1280.0,\n          \"leftSeat\": 14,\n          \"stopover\": false\n        },\n        {\n          \"flightId\": \"F003\",\n          \"flightNo\": \"9C8956\",\n          \"airline\": \"春秋航空\",\n          \"fromAirport\": \"广州白云国际机场（CAN）\",\n          \"toAirport\": \"上海浦东国际机场（PVG）\",\n          \"departureTime\": \"2026-05-03 17:00:00\",\n          \"arriveTime\": \"2026-05-03 19:15:00\",\n          \"duration\": \"2小时15分\",\n          \"cabinType\": \"经济舱\",\n          \"price\": 980.0,\n          \"leftSeat\": 31,\n          \"stopover\": false\n        }\n      ]\n    }\n  },\n  {\n    \"code\": 200,\n    \"message\": \"success\",\n    \"data\": {\n      \"flightList\": [\n        {\n          \"flightId\": \"F011\",\n          \"flightNo\": \"CZ3502\",\n          \"airline\": \"南方航空\",\n          \"fromAirport\": \"上海浦东国际机场（PVG）\",\n          \"toAirport\": \"广州白云国际机场（CAN）\",\n          \"departureTime\": \"2026-05-06 09:00:00\",\n          \"arriveTime\": \"2026-05-06 11:20:00\",\n          \"duration\": \"2小时20分\",\n          \"cabinType\": \"经济舱\",\n          \"price\": 1150.0,\n          \"leftSeat\": 19,\n          \"stopover\": false\n        },\n        {\n          \"flightId\": \"F012\",\n          \"flightNo\": \"MU5317\",\n          \"airline\": \"东方航空\",\n          \"fromAirport\": \"上海浦东国际机场（PVG）\",\n          \"toAirport\": \"广州白云国际机场（CAN）\",\n          \"departureTime\": \"2026-05-06 14:00:00\",\n          \"arriveTime\": \"2026-05-06 16:15:00\",\n          \"duration\": \"2小时15分\",\n          \"cabinType\": \"经济舱\",\n          \"price\": 1250.0,\n          \"leftSeat\": 11,\n          \"stopover\": false\n        },\n        {\n          \"flightId\": \"F013\",\n          \"flightNo\": \"9C8957\",\n          \"airline\": \"春秋航空\",\n          \"fromAirport\": \"上海浦东国际机场（PVG）\",\n          \"toAirport\": \"广州白云国际机场（CAN）\",\n          \"departureTime\": \"2026-05-06 18:00:00\",\n          \"arriveTime\": \"2026-05-06 20:10:00\",\n          \"duration\": \"2小时10分\",\n          \"cabinType\": \"经济舱\",\n          \"price\": 950.0,\n          \"leftSeat\": 28,\n          \"stopover\": false\n        }\n      ]\n    }\n  }\n]"
+              ],
+              "renderType": "input",
+              "valueType": "string"
+            },
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "hR6e41Xa"
+              ],
+              "value": [
+                "",
+                "[\n  {\n    \"code\": 200,\n    \"message\": \"success\",\n    \"data\": {\n      \"hotelList\": [\n        {\n          \"hotelId\": \"H001\",\n          \"hotelName\": \"上海张江智选酒店\",\n          \"starLevel\": 3,\n          \"hotelLevel\": \"经济型\",\n          \"address\": \"上海市浦东新区张江路128号\",\n          \"distance\": \"距目标地点0.8公里\",\n          \"roomType\": \"标准双床房\",\n          \"nightPrice\": 229.0,\n          \"totalPrice\": 229.0,\n          \"remainRoom\": 12,\n          \"hasBreakfast\": true,\n          \"isCompanyRate\": true,\n          \"supportInvoice\": true\n        },\n        {\n          \"hotelId\": \"H002\",\n          \"hotelName\": \"上海张江科技园商务酒店\",\n          \"starLevel\": 3,\n          \"hotelLevel\": \"舒适型\",\n          \"address\": \"上海市浦东新区博云路66号\",\n          \"distance\": \"距目标地点1.3公里\",\n          \"roomType\": \"标准大床房\",\n          \"nightPrice\": 269.0,\n          \"totalPrice\": 269.0,\n          \"remainRoom\": 8,\n          \"hasBreakfast\": true,\n          \"isCompanyRate\": true,\n          \"supportInvoice\": true\n        },\n        {\n          \"hotelId\": \"H003\",\n          \"hotelName\": \"上海张江便捷酒店\",\n          \"starLevel\": 2,\n          \"hotelLevel\": \"经济型\",\n          \"address\": \"上海市浦东新区科苑路268号\",\n          \"distance\": \"距目标地点1.5公里\",\n          \"roomType\": \"标准大床房\",\n          \"nightPrice\": 199.0,\n          \"totalPrice\": 199.0,\n          \"remainRoom\": 19,\n          \"hasBreakfast\": false,\n          \"isCompanyRate\": true,\n          \"supportInvoice\": true\n        }\n      ]\n    }\n  },\n  {\n    \"code\": 200,\n    \"message\": \"success\",\n    \"data\": {\n      \"hotelList\": [\n        {\n          \"hotelId\": \"H011\",\n          \"hotelName\": \"北京中关村软件园智选酒店\",\n          \"starLevel\": 3,\n          \"hotelLevel\": \"经济型\",\n          \"address\": \"北京市海淀区中关村软件园路88号\",\n          \"distance\": \"距目标地点0.6公里\",\n          \"roomType\": \"标准双床房\",\n          \"nightPrice\": 259.0,\n          \"totalPrice\": 518.0,\n          \"remainRoom\": 10,\n          \"hasBreakfast\": true,\n          \"isCompanyRate\": true,\n          \"supportInvoice\": true\n        },\n        {\n          \"hotelId\": \"H012\",\n          \"hotelName\": \"北京中关村科技商务酒店\",\n          \"starLevel\": 3,\n          \"hotelLevel\": \"舒适型\",\n          \"address\": \"北京市海淀区软件园南街28号\",\n          \"distance\": \"距目标地点1.1公里\",\n          \"roomType\": \"标准大床房\",\n          \"nightPrice\": 289.0,\n          \"totalPrice\": 578.0,\n          \"remainRoom\": 7,\n          \"hasBreakfast\": true,\n          \"isCompanyRate\": true,\n          \"supportInvoice\": true\n        },\n        {\n          \"hotelId\": \"H013\",\n          \"hotelName\": \"北京中关村便捷酒店\",\n          \"starLevel\": 2,\n          \"hotelLevel\": \"经济型\",\n          \"address\": \"北京市海淀区上地东路66号\",\n          \"distance\": \"距目标地点1.7公里\",\n          \"roomType\": \"标准大床房\",\n          \"nightPrice\": 219.0,\n          \"totalPrice\": 438.0,\n          \"remainRoom\": 15,\n          \"hasBreakfast\": false,\n          \"isCompanyRate\": true,\n          \"supportInvoice\": true\n        }\n      ]\n    }\n  }\n]"
+              ],
+              "renderType": "input",
+              "valueType": "string"
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "wNljmcUWTSlGVZTq",
+      "name": "代码运行：生成当前行程推荐项",
+      "intro": "执行一段简单的脚本代码，通常用于进行复杂的数据处理。",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 8865,
+        "y": -1141
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "workflow:these_variables_will_be_input_parameters_for_code_execution",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "py",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "import random\nimport json\n\ndef main(travelList, currentIndex):\n    travel_array = travelList['travel']\n    current_item = travel_array[currentIndex]\n    all_recommendations = current_item['recommendations']\n    selected_recs = random.sample(all_recommendations, min(3, len(all_recommendations)))\n    \n    options = []\n    rec_map = {}\n    data_options = []\n    \n    for idx, rec in enumerate(selected_recs):\n        opt_text = rec['option']\n        options.append(opt_text)\n        rec_map[f'option{idx+1}'] = rec['data']\n        \n        booking = json.loads(rec['data']) if isinstance(rec['data'], str) else rec['data']\n        opt_type = 'train'\n        if 'flightNo' in booking:\n            opt_type = 'flight'\n        elif 'hotelName' in booking:\n            opt_type = 'hotel'\n        \n        data_opt = {\n            'key': f'option{idx+1}',\n            'type': opt_type,\n        }\n        if opt_type == 'train':\n            data_opt['trainNo'] = booking.get('trainNo', '')\n            data_opt['departureTime'] = booking.get('departureTime', '')\n            data_opt['arriveTime'] = booking.get('arriveTime', '')\n            data_opt['departureStation'] = booking.get('fromStation', '')\n            data_opt['arriveStation'] = booking.get('toStation', '')\n            data_opt['duration'] = booking.get('duration', '')\n            data_opt['seatType'] = booking.get('seatType', '二等座')\n            data_opt['price'] = booking.get('price', 0)\n            data_opt['leftTicket'] = booking.get('leftTicket', 0)\n        elif opt_type == 'flight':\n            data_opt['flightNo'] = booking.get('flightNo', '')\n            data_opt['airline'] = booking.get('airline', '')\n            data_opt['departureTime'] = booking.get('departureTime', '')\n            data_opt['arriveTime'] = booking.get('arriveTime', '')\n            data_opt['departureStation'] = booking.get('fromAirport', '')\n            data_opt['arriveStation'] = booking.get('toAirport', '')\n            data_opt['duration'] = booking.get('duration', '')\n            data_opt['cabinType'] = booking.get('cabinType', '经济舱')\n            data_opt['price'] = booking.get('price', 0)\n            data_opt['leftSeat'] = booking.get('leftSeat', 0)\n            data_opt['stopover'] = booking.get('stopover', False)\n        elif opt_type == 'hotel':\n            data_opt['hotelName'] = booking.get('hotelName', '')\n            data_opt['roomType'] = booking.get('roomType', '')\n            data_opt['starLevel'] = booking.get('starLevel', 0)\n            data_opt['hotelLevel'] = booking.get('hotelLevel', '')\n            data_opt['address'] = booking.get('address', '')\n            data_opt['distance'] = booking.get('distance', '')\n            data_opt['hasBreakfast'] = booking.get('hasBreakfast', False)\n            data_opt['rating'] = booking.get('starLevel', 0)\n            data_opt['price'] = booking.get('totalPrice') or booking.get('nightPrice', 0)\n        \n        data_options.append(data_opt)\n    \n    options.append(\"重新推荐\")\n    \n    tip = f\"### 当前处理：{current_item['date']} - {current_item['title']}\\n**请选择你要预订的选项：**\"\n    \n    data_json = json.dumps({\n        'currentTrip': {\n            'index': currentIndex,\n            'total': len(travel_array),\n            'type': current_item.get('title', ''),\n            'description': current_item.get('date', '')\n        },\n        'options': data_options\n    }, ensure_ascii=False)\n    \n    return {\n        \"tip\": tip,\n        \"options\": options,\n        \"rec_map\": rec_map,\n        \"data_json\": data_json\n    }",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "object",
+          "canEdit": true,
+          "key": "travelList",
+          "label": "travelList",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "VARIABLE_NODE_ID",
+            "tXN5aOWA"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "number",
+          "canEdit": true,
+          "key": "currentIndex",
+          "label": "currentIndex",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "VARIABLE_NODE_ID",
+            "gyzd0Pn5"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "workflow:full_response_data",
+          "valueType": "object",
+          "type": "static",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "workflow:error_text",
+          "valueType": "string",
+          "type": "error",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": "",
+          "customFieldConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": false
+          },
+          "description": "将代码中 return 的对象作为输出，传递给后续的节点。变量名需要对应 return 的 key",
+          "valueDesc": ""
+        },
+        {
+          "id": "qLUQfhG0ILRX",
+          "type": "dynamic",
+          "key": "tip",
+          "valueType": "string",
+          "label": "tip",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "hS5Q1C",
+          "type": "dynamic",
+          "key": "options",
+          "label": "options",
+          "valueType": "arrayString",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "pifvfs",
+          "type": "dynamic",
+          "key": "rec_map",
+          "label": "rec_map",
+          "valueType": "object",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "dataJson01",
+          "type": "dynamic",
+          "key": "data_json",
+          "label": "data_json",
+          "valueType": "string",
+          "valueDesc": "",
+          "description": "结构化推荐数据JSON"
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "sehnZdNJjj20ee69",
+      "name": "判断器：判断是否追问",
+      "intro": "根据一定的条件，执行不同的分支。",
+      "avatar": "core/workflow/template/ifelse",
+      "flowNodeType": "ifElseNode",
+      "showStatus": true,
+      "position": {
+        "x": 3570,
+        "y": -120
+      },
+      "inputs": [
+        {
+          "key": "ifElseList",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": [
+            {
+              "condition": "AND",
+              "list": [
+                {
+                  "variable": [
+                    "dc6BPZN8RVJi7zrp",
+                    "guOpxIU9HBO0dAW0"
+                  ],
+                  "condition": "isEmpty",
+                  "value": "true",
+                  "valueType": "input"
+                }
+              ]
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "ifElseResult",
+          "key": "ifElseResult",
+          "label": "workflow:judgment_result",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": "",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "p8BwR4dFcKD1GCZk",
+      "name": "表单输入：用户回复追问",
+      "intro": "该模块可以配置多种输入，引导用户输入特定内容。",
+      "avatar": "core/workflow/template/formInput",
+      "flowNodeType": "formInput",
+      "position": {
+        "x": 4365,
+        "y": 750
+      },
+      "inputs": [
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "app:workflow.select_description",
+          "description": "app:workflow.input_description_tip",
+          "placeholder": "app:workflow.form_input_description_placeholder",
+          "value": "{{$dc6BPZN8RVJi7zrp.guOpxIU9HBO0dAW0$}}",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "custom"
+          ],
+          "valueType": "any",
+          "label": "",
+          "key": "userInputForms",
+          "value": [
+            {
+              "type": "input",
+              "key": "补充信息",
+              "label": "补充信息",
+              "valueType": "string",
+              "description": "",
+              "required": true,
+              "defaultValue": ""
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "formInputResult",
+          "key": "formInputResult",
+          "required": true,
+          "label": "workflow:form_input_result",
+          "description": "一个包含完整结果的对象",
+          "valueType": "object",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "answer",
+          "valueType": "string",
+          "key": "补充信息",
+          "label": "补充信息",
+          "type": "static"
+        }
+      ]
+    },
+    {
+      "nodeId": "cdxdfnofTndGaNsP",
+      "name": "变量更新：重置追问",
+      "intro": "可以更新指定节点的输出值或更新全局变量",
+      "avatar": "core/workflow/template/variableUpdate",
+      "flowNodeType": "variableUpdate",
+      "showStatus": false,
+      "position": {
+        "x": 6075,
+        "y": 904.5
+      },
+      "inputs": [
+        {
+          "key": "updateList",
+          "valueType": "any",
+          "label": "",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": [
+            {
+              "variable": [
+                "dc6BPZN8RVJi7zrp",
+                "guOpxIU9HBO0dAW0"
+              ],
+              "valueType": "string",
+              "renderType": "input"
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "nqCXO4Dv83crXkLT",
+      "name": "文本内容提取：生成差旅确认信息",
+      "intro": "可从文本中提取指定的数据，例如：sql语句、搜索关键词、代码等",
+      "avatar": "core/workflow/template/extractJson",
+      "flowNodeType": "contentExtract",
+      "showStatus": true,
+      "position": {
+        "x": 4485,
+        "y": -570
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "selectLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "required": true,
+          "valueType": "string",
+          "llmModelType": "extractFields",
+          "value": "qwen3-max",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "string",
+          "label": "workflow:extraction_requirements_description",
+          "description": "workflow:extraction_requirements_description_detail",
+          "placeholder": "workflow:extraction_requirements_placeholder",
+          "value": "整合高铁、机票、酒店的行程信息，输出一段让用户确认的消息到confirm_info字段，没有的行程则不需要整合并提及；遵循整趟差旅的时间先后顺序，均以出发日期、入住日期为基准排序；把一些数据转换成用户能看懂的表达，例如cabinType的值economy转换成经济舱；timeRange的值[8，12]转换成8点到12点等\n【注意】：必须严格准确对应行程信息，没有的不要胡编乱造\n信息模板：\n“\n请确认您的差旅信息：\n### 2026年1月1日  周一\n**高铁**\n【出发站】：\n【到达站】：\n【偏好出发时段】：\n...\n**酒店**\n【入住日期】：\n...\n### 2026年1月2日  周二\n**飞机**\n【出发机场】：\n...\n”\n注意：行程均以出发日期、入住日期为基准排序\n酒店入住日期那天是酒店行程，退房日期不是单独的行程，以下示例是错误的：\n“\n2026年5月11日 周一\n酒店\n【入住日期】：2026年5月11日\n【退房日期】：2026年5月12日\n【酒店位置】：XXX\n\n2026年5月12日 周二\n酒店\n【退房日期】：2026年5月12日\n”\n正确应为：\n“\n2026年5月11日 周一\n酒店\n【入住日期】：2026年5月11日\n【退房日期】：2026年5月12日\n【酒店位置】：XXX\n”",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 6,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "content",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "label": "workflow:text_to_extract",
+          "required": true,
+          "valueType": "string",
+          "toolDescription": "需要检索的内容",
+          "value": "高铁行程：\n{{$dc6BPZN8RVJi7zrp.bE3g7Fd5GoDqpiWw$}}\n机票行程：\n{{$dc6BPZN8RVJi7zrp.xM93jhQhmAkGYl33$}}\n酒店行程：\n{{$dc6BPZN8RVJi7zrp.uCFdYJYgbhZgqfNe$}}",
+          "selectedTypeIndex": 1,
+          "debugLabel": ""
+        },
+        {
+          "key": "extractKeys",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "any",
+          "description": "workflow:target_fields_description",
+          "value": [
+            {
+              "valueType": "string",
+              "required": true,
+              "defaultValue": "",
+              "desc": "需要用户确认的信息",
+              "key": "confirm_info",
+              "enum": ""
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "success",
+          "key": "success",
+          "label": "workflow:full_field_extraction",
+          "required": true,
+          "description": "提取字段全部填充时返回 true （模型提取或使用默认值均属于成功）",
+          "valueType": "boolean",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "fields",
+          "key": "fields",
+          "label": "workflow:complete_extraction_result",
+          "required": true,
+          "description": "一个 JSON 字符串，例如：{\"name:\":\"YY\",\"Time\":\"2023/7/2 18:00\"}",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "iUPRdp4AdWgPzs6u",
+          "key": "confirm_info",
+          "label": "提取结果-confirm_info",
+          "valueType": "string",
+          "type": "static"
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "uD1XhFw2CVDZW8ST",
+      "name": "文本内容提取：按行程顺序整合API返回结果",
+      "intro": "可从文本中提取指定的数据，例如：sql语句、搜索关键词、代码等",
+      "avatar": "core/workflow/template/extractJson",
+      "flowNodeType": "contentExtract",
+      "showStatus": true,
+      "position": {
+        "x": 6660,
+        "y": -1237.5
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "selectLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "required": true,
+          "valueType": "string",
+          "llmModelType": "extractFields",
+          "value": "qwen3-max",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "string",
+          "label": "workflow:extraction_requirements_description",
+          "description": "workflow:extraction_requirements_description_detail",
+          "placeholder": "workflow:extraction_requirements_placeholder",
+          "value": "【背景】模拟数据生成提取助手\n【要求】根据用户确认的行程信息，结合高铁车次搜索接口、机票航班搜索接口、酒店搜索接口的API文档说明，生成模拟JSON数据并提取到travelList字段\n- **格式参考模板，注意：模板只能参考格式，严禁照抄搬运内容**\n- **每个行程都模拟生成3个推荐选项，用来让用户选择，注意不是非要生成三个行程，具体行程数量以用户确认的行程信息为准**\n- **生成的行程必须与用户确认的行程保持一致，不能多也不能少，例如：如果用户确认的行程没有坐高铁，就不要生成高铁行程的模拟数据；如果用户确认的行程里酒店的行程只有一个，就不要生成多余的酒店行程**\n- **当用户需要坐高铁且只提供了出发站、到达站，而高铁搜索接口里有价格等其他数据，则在保持出发站、到达站这些用户确定的行程信息的前提下，模拟生成价格等其他数据**\n**【必须严格遵守】：JSON数据的顺序必须以行程的出发日期、入住日期为基准进行时间先后排序排序，例如酒店入住日期那天是酒店行程，退房日期不是单独的行程**\n格式参考模板（只供格式参考，非用户行程）：\n“\n{\n  \"travel\": [\n    {\n      \"date\": \"2026年5月3日 周六\",\n      \"type\": \"flight\",\n      \"title\": \"航班信息\",\n      \"recommendations\": [\n        {\n          \"option\": \"\n          【航班编号】：CZ3501\n          【航空公司】：南方航空\n          【出发机场】：广州白云国际机场（CAN）\n          【到达机场】：上海浦东国际机场（PVG）\n          【出发时间】：2026-05-03 08:00\n          【到达时间】：2026-05-03 10:15\n          【飞行时长】：2小时15分\n          【舱位】：经济舱\n          【票价】：1180元\n          【剩余座位】：22\n          【推荐理由】：早班航班，准时高效，适合当日抵达后直接前往张江办公，且为南方航空主力航线，准点率高。\",\n          \"data\": \" {\n          \"flightId\": \"F001\",\n          \"flightNo\": \"CZ3501\",\n          \"airline\": \"南方航空\",\n          \"fromAirport\": \"广州白云国际机场（CAN）\",\n          \"toAirport\": \"上海浦东国际机场（PVG）\",\n          \"departureTime\": \"2026-05-03 08:00:00\",\n          \"arriveTime\": \"2026-05-03 10:15:00\",\n          \"duration\": \"2小时15分\",\n          \"cabinType\": \"经济舱\",\n          \"price\": 1180.0,\n          \"leftSeat\": 22,\n          \"stopover\": false\n          }\"\n        },\n      ...\n      ]\n    }\n  ]\n}\n”\n【JSON说明】：\n- option：将搜索接口对应JSON数据转译成用户看得懂的行程信息选项\n- data：高铁车次搜索接口或机票航班搜索接口或酒店搜索接口对应的数据\n- type：train/flight/hotel\n- title：高铁车次/航班信息/酒店信息",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 6,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "content",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "label": "workflow:text_to_extract",
+          "required": true,
+          "valueType": "string",
+          "toolDescription": "需要检索的内容",
+          "value": "用户确认的行程信息：{{$nqCXO4Dv83crXkLT.iUPRdp4AdWgPzs6u$}}\n==========分割线==========\nAPI文档检索结果：{{$pPsTIbcnyYBA3D6j.quoteQA$}}",
+          "selectedTypeIndex": 1,
+          "debugLabel": ""
+        },
+        {
+          "key": "extractKeys",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "any",
+          "description": "workflow:target_fields_description",
+          "value": [
+            {
+              "valueType": "string",
+              "required": true,
+              "defaultValue": "",
+              "desc": "行程信息",
+              "key": "travelList",
+              "enum": ""
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "success",
+          "key": "success",
+          "label": "workflow:full_field_extraction",
+          "required": true,
+          "description": "提取字段全部填充时返回 true （模型提取或使用默认值均属于成功）",
+          "valueType": "boolean",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "fields",
+          "key": "fields",
+          "label": "workflow:complete_extraction_result",
+          "required": true,
+          "description": "一个 JSON 字符串，例如：{\"name:\":\"YY\",\"Time\":\"2023/7/2 18:00\"}",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "iXwdjqGTDafMNS9u",
+          "key": "travelList",
+          "label": "提取结果-travelList",
+          "valueType": "string",
+          "type": "static"
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "vLs8u8KSvoWrLxIr",
+      "name": "指定回复：正在生成推荐",
+      "intro": "该模块可以直接回复一段指定的内容。常用于引导、提示。非字符串内容传入时，会转成字符串进行输出。",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 6615,
+        "y": -1680
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "isRichText": false,
+          "maxLength": 100000,
+          "label": "common:core.module.input.label.Response content",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content",
+          "value": "正在为您搜索并生成推荐，此过程可能耗时较长，请耐心等待⌛️...",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "zLMK918v8vgp3zO4",
+      "name": "用户选择：用户选择当前行程",
+      "intro": "该模块可配置多个选项，以供对话时选择。不同选项可导向不同工作流支线",
+      "avatar": "core/workflow/template/userSelect",
+      "flowNodeType": "userSelect",
+      "position": {
+        "x": 9645,
+        "y": -887.5
+      },
+      "inputs": [
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "app:workflow.select_description",
+          "description": "app:workflow.select_description_tip",
+          "placeholder": "app:workflow.select_description_placeholder",
+          "value": "{{$wNljmcUWTSlGVZTq.qLUQfhG0ILRX$}}",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "custom",
+            "reference"
+          ],
+          "selectedTypeIndex": 1,
+          "valueType": "arrayString",
+          "label": "app:workflow.select_options_mode_label",
+          "key": "userSelectOptions",
+          "value": [
+            [
+              "wNljmcUWTSlGVZTq",
+              "hS5Q1C"
+            ],
+            [
+              "wNljmcUWTSlGVZTq",
+              "fAeuOa"
+            ],
+            [
+              "wNljmcUWTSlGVZTq",
+              "vyWMCY"
+            ]
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "selectResult",
+          "key": "selectResult",
+          "required": true,
+          "label": "app:workflow.select_result",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": "",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "feant8Ea4gPCQbTx",
+      "name": "代码运行：处理用户选择和数据",
+      "intro": "执行一段简单的脚本代码，通常用于进行复杂的数据处理。",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 10455,
+        "y": -1110
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "workflow:these_variables_will_be_input_parameters_for_code_execution",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "py",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "import json\n\ndef main(user_choice, rec_map, selectedResults, currentIndex):\n    # 复制原数组和索引，避免直接修改全局变量\n    new_selectedResults = selectedResults.copy()\n    new_currentIndex = currentIndex\n    \n    if user_choice == \"重新推荐\":\n        # 重新推荐，不更新数据和索引\n        return {\n            \"action\": \"reload\",\n            \"new_selectedResults\": new_selectedResults,\n            \"new_currentIndex\": new_currentIndex\n        }\n    else:\n        # 选中预订选项，追加数据并自增索引\n        selected_data = rec_map[user_choice]\n        new_selectedResults.append(selected_data)\n        new_currentIndex += 1\n        return {\n            \"action\": \"select\",\n            \"new_selectedResults\": new_selectedResults,\n            \"new_currentIndex\": new_currentIndex\n        }",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "user_choice",
+          "label": "user_choice",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "zLMK918v8vgp3zO4",
+            "selectResult"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "object",
+          "canEdit": true,
+          "key": "rec_map",
+          "label": "rec_map",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "wNljmcUWTSlGVZTq",
+            "pifvfs"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "arrayString",
+          "canEdit": true,
+          "key": "selectedResults",
+          "label": "selectedResults",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "VARIABLE_NODE_ID",
+            "bcDzFro0"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "number",
+          "canEdit": true,
+          "key": "currentIndex",
+          "label": "currentIndex",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "VARIABLE_NODE_ID",
+            "gyzd0Pn5"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "workflow:full_response_data",
+          "valueType": "object",
+          "type": "static",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "workflow:error_text",
+          "valueType": "string",
+          "type": "error",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": "",
+          "customFieldConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": false
+          },
+          "description": "将代码中 return 的对象作为输出，传递给后续的节点。变量名需要对应 return 的 key",
+          "valueDesc": ""
+        },
+        {
+          "id": "action",
+          "type": "dynamic",
+          "key": "action",
+          "valueType": "string",
+          "label": "action",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "new_selectedResults",
+          "type": "dynamic",
+          "key": "new_selectedResults",
+          "valueType": "arrayString",
+          "label": "new_selectedResults",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "new_currentIndex",
+          "type": "dynamic",
+          "key": "new_currentIndex",
+          "label": "new_currentIndex",
+          "valueType": "number",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "fgemXyA7uKC0KjGf",
+      "name": "判断器：判断用户选择",
+      "intro": "根据一定的条件，执行不同的分支。",
+      "avatar": "core/workflow/template/ifelse",
+      "flowNodeType": "ifElseNode",
+      "showStatus": true,
+      "position": {
+        "x": 11250,
+        "y": -766.5
+      },
+      "inputs": [
+        {
+          "key": "ifElseList",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": [
+            {
+              "condition": "AND",
+              "list": [
+                {
+                  "variable": [
+                    "feant8Ea4gPCQbTx",
+                    "action"
+                  ],
+                  "condition": "equalTo",
+                  "value": "reload",
+                  "valueType": "input"
+                }
+              ]
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "ifElseResult",
+          "key": "ifElseResult",
+          "label": "workflow:judgment_result",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": "",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "ohVPhtB1Ae6KQPZM",
+      "name": "变量更新：更新用户所有选择结果",
+      "intro": "可以更新指定节点的输出值或更新全局变量",
+      "avatar": "core/workflow/template/variableUpdate",
+      "flowNodeType": "variableUpdate",
+      "showStatus": false,
+      "position": {
+        "x": 12090,
+        "y": -705
+      },
+      "inputs": [
+        {
+          "key": "updateList",
+          "valueType": "any",
+          "label": "",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": [
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "gyzd0Pn5"
+              ],
+              "value": [
+                "feant8Ea4gPCQbTx",
+                "new_currentIndex"
+              ],
+              "valueType": "number",
+              "renderType": "reference"
+            },
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "bcDzFro0"
+              ],
+              "value": [
+                [
+                  "feant8Ea4gPCQbTx",
+                  "new_selectedResults"
+                ]
+              ],
+              "renderType": "reference",
+              "valueType": "arrayString"
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "sAq8XSbJU9pK7duQ",
+      "name": "代码运行：判断所有行程是否已选择",
+      "intro": "执行一段简单的脚本代码，通常用于进行复杂的数据处理。",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 13200,
+        "y": -934
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "workflow:these_variables_will_be_input_parameters_for_code_execution",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "py",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "def main(currentIndex, travelList):\n    travel_array = []\n    try:\n        # 步骤1：先解析JSON字符串（必须优先做）\n        if isinstance(travelList, str):\n            travelList = json.loads(travelList)\n        \n        # 步骤2：提取真正的行程数组（核心正确逻辑）\n        if isinstance(travelList, list) and len(travelList) > 0:\n            travel_array = travelList[0].get('travel', [])  # 用get避免KeyError\n        else:\n            travel_array = travelList.get('travel', []) if isinstance(travelList, dict) else []\n    \n    except Exception:\n        travel_array = []\n    \n    # 步骤3：边界校验（兜底，保证结果正确）\n    has_next = isinstance(currentIndex, int) and currentIndex >= 0 and currentIndex < len(travel_array)\n    return {\"has_next\": has_next}",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "number",
+          "canEdit": true,
+          "key": "currentIndex",
+          "label": "currentIndex",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "VARIABLE_NODE_ID",
+            "gyzd0Pn5"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "arrayObject",
+          "canEdit": true,
+          "key": "travelList",
+          "label": "travelList",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "VARIABLE_NODE_ID",
+            "tXN5aOWA"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "workflow:full_response_data",
+          "valueType": "object",
+          "type": "static",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "workflow:error_text",
+          "valueType": "string",
+          "type": "error",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": "",
+          "customFieldConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": false
+          },
+          "description": "将代码中 return 的对象作为输出，传递给后续的节点。变量名需要对应 return 的 key",
+          "valueDesc": ""
+        },
+        {
+          "id": "has_next",
+          "type": "dynamic",
+          "key": "has_next",
+          "valueType": "boolean",
+          "label": "has_next",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "zSL6PG8yGthHhfeL",
+      "name": "判断器：判断所有行程是否已选择",
+      "intro": "根据一定的条件，执行不同的分支。",
+      "avatar": "core/workflow/template/ifelse",
+      "flowNodeType": "ifElseNode",
+      "showStatus": true,
+      "position": {
+        "x": 13950,
+        "y": -682.5
+      },
+      "inputs": [
+        {
+          "key": "ifElseList",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": [
+            {
+              "condition": "AND",
+              "list": [
+                {
+                  "variable": [
+                    "sAq8XSbJU9pK7duQ",
+                    "has_next"
+                  ],
+                  "condition": "equalTo",
+                  "value": "true",
+                  "valueType": "input"
+                }
+              ]
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "ifElseResult",
+          "key": "ifElseResult",
+          "label": "workflow:judgment_result",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": "",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "qeyeReISF5tYSFvj",
+      "name": "代码运行：解析JSON",
+      "intro": "执行一段简单的脚本代码，通常用于进行复杂的数据处理。",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 7410,
+        "y": -1072
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "workflow:these_variables_will_be_input_parameters_for_code_execution",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "py",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "import json\nimport re\n\ndef main(travelList):\n    # 兼容输入为字典且包含'travelList'键的情况\n    if isinstance(travelList, dict) and 'travelList' in travelList:\n        travelList = travelList['travelList']\n    if isinstance(travelList, str):\n        try:\n            new_travelList = json.loads(travelList)\n        except json.JSONDecodeError:\n            # 转义控制字符后重试\n            cleaned = re.sub(r'[\\x00-\\x1f]', lambda m: '\\\\u{:04x}'.format(ord(m.group(0))), travelList)\n            new_travelList = json.loads(cleaned)\n    else:\n        new_travelList = travelList\n    return {\n        \"new_travelList\": new_travelList\n    }",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "travelList",
+          "label": "travelList",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "uD1XhFw2CVDZW8ST",
+            "iXwdjqGTDafMNS9u"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "workflow:full_response_data",
+          "valueType": "object",
+          "type": "static",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "workflow:error_text",
+          "valueType": "string",
+          "type": "error",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": "",
+          "customFieldConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": false
+          },
+          "description": "将代码中 return 的对象作为输出，传递给后续的节点。变量名需要对应 return 的 key",
+          "valueDesc": ""
+        },
+        {
+          "id": "new_travelList",
+          "type": "dynamic",
+          "key": "new_travelList",
+          "valueType": "object",
+          "label": "new_travelList",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "y38k8NO9gwY9NSba",
+      "name": "变量更新：更新行程列表",
+      "intro": "可以更新指定节点的输出值或更新全局变量",
+      "avatar": "core/workflow/template/variableUpdate",
+      "flowNodeType": "variableUpdate",
+      "showStatus": false,
+      "position": {
+        "x": 8235,
+        "y": -795
+      },
+      "inputs": [
+        {
+          "key": "updateList",
+          "valueType": "any",
+          "label": "",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": [
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "tXN5aOWA"
+              ],
+              "value": [
+                "qeyeReISF5tYSFvj",
+                "new_travelList"
+              ],
+              "valueType": "arrayObject",
+              "renderType": "reference"
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "bouPZ4jNRt6XAdxp",
+      "name": "变量更新：重置当前索引",
+      "intro": "可以更新指定节点的输出值或更新全局变量",
+      "avatar": "core/workflow/template/variableUpdate",
+      "flowNodeType": "variableUpdate",
+      "showStatus": false,
+      "position": {
+        "x": 14805,
+        "y": -1455
+      },
+      "inputs": [
+        {
+          "key": "updateList",
+          "valueType": "any",
+          "label": "",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": [
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "gyzd0Pn5"
+              ],
+              "value": [
+                "",
+                "0"
+              ],
+              "valueType": "number",
+              "renderType": "input"
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "cAlWQpPUnvGKYeQX",
+      "name": "文本内容提取：生成下单接口请求JSON",
+      "intro": "可从文本中提取指定的数据，例如：sql语句、搜索关键词、代码等",
+      "avatar": "core/workflow/template/extractJson",
+      "flowNodeType": "contentExtract",
+      "showStatus": true,
+      "position": {
+        "x": 16890,
+        "y": -949
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "selectLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "required": true,
+          "valueType": "string",
+          "llmModelType": "extractFields",
+          "value": "qwen3-max",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "string",
+          "label": "workflow:extraction_requirements_description",
+          "description": "workflow:extraction_requirements_description_detail",
+          "placeholder": "workflow:extraction_requirements_placeholder",
+          "value": "根据用户选择的行程以及API文档里的高铁、机票、酒店下单接口，为每个行程独立生成下单请求JSON、下单响应JSON，并将对应的selectedResults（用户选择的原始行程数据）、request和response映射在一起，构建映射表map。\n要求：\n1. 按输入行程的顺序，为每个行程生成一个对应的映射对象，包含 selectedResults（用户所选行程数据对象）、request（下单请求JSON字符串）和 response（下单响应JSON对象）。\n2. 请从输入的“用户选择的行程”中提取每个行程对应的 selectedResults（即用户选择的车次/航班/酒店数据对象），不可遗漏。\n3. 所有行程的响应code=200。\n4. 所有映射对象放入一个数组，赋值给req_resp_map字段。\n【字段值要求，必须严格遵守】\n- req_resp_map字段的值必须是JSON数组字符串，每个数组元素为包含 selectedResults、request、response 三个键的对象。\n- selectedResults 值为 JSON 对象，对应单个行程的用户选择数据。\n- request 值为下单请求 JSON 字符串。\n- response 值为下单响应 JSON 对象。\n- 数组中不能有额外的注释、文本或markdown。\n- 如果没有行程，则对应字段值为 []。\n- 禁止任何markdown格式、禁止用```包裹。",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 6,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "content",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "label": "workflow:text_to_extract",
+          "required": true,
+          "valueType": "string",
+          "toolDescription": "需要检索的内容",
+          "value": "用户选择的行程：{{$VARIABLE_NODE_ID.bcDzFro0$}}\nAPI文档：{{$o38sEiEuwE27okNx.quoteQA$}}",
+          "selectedTypeIndex": 1,
+          "debugLabel": ""
+        },
+        {
+          "key": "extractKeys",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "any",
+          "description": "workflow:target_fields_description",
+          "value": [
+            {
+              "valueType": "string",
+              "required": true,
+              "defaultValue": "",
+              "desc": "行程的selectedResults、请求、响应映射列表",
+              "key": "req_resp_map",
+              "enum": ""
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "success",
+          "key": "success",
+          "label": "workflow:full_field_extraction",
+          "required": true,
+          "description": "提取字段全部填充时返回 true （模型提取或使用默认值均属于成功）",
+          "valueType": "boolean",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "fields",
+          "key": "fields",
+          "label": "workflow:complete_extraction_result",
+          "required": true,
+          "description": "一个 JSON 字符串，例如：{\"name:\":\"YY\",\"Time\":\"2023/7/2 18:00\"}",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "req_resp_map",
+          "key": "req_resp_map",
+          "label": "提取结果-req_resp_map",
+          "valueType": "string",
+          "type": "static"
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "mergeMap",
+      "name": "代码运行：合并映射",
+      "intro": "将新生成的请求响应映射追加到历史映射中",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 17625,
+        "y": -806.5
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "workflow:these_variables_will_be_input_parameters_for_code_execution",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "py",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "import json\n\ndef main(accumulatedMap, newReqRespMap):\n    try:\n        acc = json.loads(accumulatedMap) if isinstance(accumulatedMap, str) else accumulatedMap\n    except:\n        acc = []\n    try:\n        new_map = json.loads(newReqRespMap) if isinstance(newReqRespMap, str) else newReqRespMap\n    except:\n        new_map = []\n    acc.extend(new_map)\n    return {\"newAccumulatedMap\": json.dumps(acc, ensure_ascii=False)}",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "accumulatedMap",
+          "label": "accumulatedMap",
+          "required": true,
+          "value": [
+            "VARIABLE_NODE_ID",
+            "cumulativeReqRespMap"
+          ],
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          }
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "newReqRespMap",
+          "label": "newReqRespMap",
+          "required": true,
+          "value": [
+            "cAlWQpPUnvGKYeQX",
+            "req_resp_map"
+          ],
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "workflow:full_response_data",
+          "valueType": "object",
+          "type": "static",
+          "description": ""
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "workflow:error_text",
+          "valueType": "string",
+          "type": "error",
+          "description": ""
+        },
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": "",
+          "customFieldConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": false
+          },
+          "description": "将代码中 return 的对象作为输出，传递给后续的节点。变量名需要对应 return 的 key",
+          "valueDesc": ""
+        },
+        {
+          "id": "newAccumulatedMap",
+          "type": "dynamic",
+          "key": "newAccumulatedMap",
+          "valueType": "string",
+          "label": "newAccumulatedMap",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "updCumulativeMap",
+      "name": "变量更新：累积映射",
+      "intro": "更新累积请求响应映射变量",
+      "avatar": "core/workflow/template/variableUpdate",
+      "flowNodeType": "variableUpdate",
+      "showStatus": false,
+      "position": {
+        "x": 18495,
+        "y": -503
+      },
+      "inputs": [
+        {
+          "key": "updateList",
+          "valueType": "any",
+          "label": "",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": [
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "cumulativeReqRespMap"
+              ],
+              "value": [
+                "mergeMap",
+                "newAccumulatedMap"
+              ],
+              "valueType": "string",
+              "renderType": "reference"
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "procOrderRes1",
+      "name": "代码运行：处理下单结果",
+      "intro": "解析下单响应，判断成功失败，准备重试",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 19230,
+        "y": -885
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "workflow:these_variables_will_be_input_parameters_for_code_execution",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "py",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "import json\n\ndef main(req_resp_map, travelList):\n    try:\n        map_list = json.loads(req_resp_map) if isinstance(req_resp_map, str) else req_resp_map\n    except:\n        map_list = []\n\n    try:\n        if isinstance(travelList, str):\n            travel_data = json.loads(travelList)\n        else:\n            travel_data = travelList\n        travels = travel_data.get('travel', []) if isinstance(travel_data, dict) else []\n    except:\n        travels = []\n\n    failed_travels = []\n    failed_details = []\n    orders = []\n    \n    for i, pair in enumerate(map_list):\n        resp = pair.get(\"response\", \"\")\n        if isinstance(resp, str):\n            try:\n                resp_obj = json.loads(resp)\n            except:\n                resp_obj = {\"code\": 500, \"message\": \"响应解析失败\"}\n        else:\n            resp_obj = resp\n\n        is_success = (resp_obj.get('code') == 200)\n        travel_item = travels[i] if i < len(travels) else {}\n        date_str = travel_item.get('date', '未知日期')\n        title = travel_item.get('title', '未知类型')\n        \n        order_id = resp_obj.get('orderId', '')\n        order_msg = resp_obj.get('message', '下单成功' if is_success else '下单失败')\n        amount = resp_obj.get('amount', 0)\n        \n        order_item = {\n            'orderId': order_id,\n            'status': 'success' if is_success else 'fail',\n            'message': order_msg,\n            'amount': amount,\n            'title': title,\n            'date': date_str\n        }\n        \n        if 'trainNo' in pair.get('selectedResults', {}):\n            order_item['trainId'] = pair['selectedResults'].get('trainNo', '')\n        elif 'flightNo' in pair.get('selectedResults', {}):\n            order_item['flightId'] = pair['selectedResults'].get('flightNo', '')\n        elif 'hotelName' in pair.get('selectedResults', {}):\n            order_item['hotelId'] = pair['selectedResults'].get('hotelName', '')\n        \n        orders.append(order_item)\n\n        if not is_success:\n            sel_data_raw = pair.get(\"selectedResults\", {})\n            if isinstance(sel_data_raw, str):\n                try:\n                    sel_data = json.loads(sel_data_raw)\n                except:\n                    sel_data = {}\n            else:\n                sel_data = sel_data_raw\n\n            detail_info = \"\"\n            if 'trainNo' in sel_data:\n                detail_info = f\"【车次】：{sel_data.get('trainNo','')}\\n【出发站】：{sel_data.get('fromStation','')}\\n【到达站】：{sel_data.get('toStation','')}\\n【出发时间】：{sel_data.get('departureTime','')}\"\n            elif 'flightNo' in sel_data:\n                detail_info = f\"【航班编号】：{sel_data.get('flightNo','')}\\n【航空公司】：{sel_data.get('airline','')}\\n【出发机场】：{sel_data.get('fromAirport','')}\\n【到达机场】：{sel_data.get('toAirport','')}\\n【出发时间】：{sel_data.get('departureTime','')}\"\n            elif 'hotelName' in sel_data:\n                detail_info = f\"【酒店名称】：{sel_data.get('hotelName','')}\\n【房型】：{sel_data.get('roomType','')}\\n【入住日期】：{date_str}\"\n            fail_reason = resp_obj.get('message', '下单失败')\n            failed_desc = f\"### {date_str} - {title}\\n{detail_info}\\n**失败原因**：{fail_reason}\"\n            failed_details.append(failed_desc)\n            if i < len(travels):\n                failed_travels.append(travels[i])\n\n    all_success = len(failed_travels) == 0\n    msg_parts = []\n    if failed_details:\n        msg_parts.append(\"❌ 下单失败的行程：\")\n        msg_parts.extend(failed_details)\n        msg_parts.append(\"\\n是否对失败的行程重新搜索并重新下单？\")\n    message = \"\\n\".join(msg_parts)\n\n    new_travelList = {\"travel\": failed_travels}\n    \n    data_json = json.dumps({\n        'orders': orders,\n        'allSuccess': all_success\n    }, ensure_ascii=False)\n    \n    return {\n        \"all_success\": all_success,\n        \"message\": message,\n        \"new_travelList\": new_travelList,\n        \"data_json\": data_json\n    }",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "req_resp_map",
+          "label": "req_resp_map",
+          "required": true,
+          "value": [
+            "cAlWQpPUnvGKYeQX",
+            "req_resp_map"
+          ],
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          }
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "object",
+          "canEdit": true,
+          "key": "travelList",
+          "label": "travelList",
+          "required": true,
+          "value": [
+            "VARIABLE_NODE_ID",
+            "tXN5aOWA"
+          ],
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "workflow:full_response_data",
+          "valueType": "object",
+          "type": "static",
+          "description": ""
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "workflow:error_text",
+          "valueType": "string",
+          "type": "error",
+          "description": ""
+        },
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": "",
+          "customFieldConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": false
+          },
+          "description": "将代码中 return 的对象作为输出，传递给后续的节点。变量名需要对应 return 的 key",
+          "valueDesc": ""
+        },
+        {
+          "id": "all_success",
+          "type": "dynamic",
+          "key": "all_success",
+          "valueType": "boolean",
+          "label": "all_success"
+        },
+        {
+          "id": "message",
+          "type": "dynamic",
+          "key": "message",
+          "valueType": "string",
+          "label": "message"
+        },
+        {
+          "id": "new_travelList",
+          "type": "dynamic",
+          "key": "new_travelList",
+          "valueType": "object",
+          "label": "new_travelList"
+        },
+        {
+          "id": "dataJson02",
+          "type": "dynamic",
+          "key": "data_json",
+          "label": "data_json",
+          "valueType": "string",
+          "valueDesc": "",
+          "description": "结构化下单结果JSON"
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "chkOrdSuc2",
+      "name": "判断器：判断是否有失败行程",
+      "intro": "根据一定的条件，执行不同的分支。",
+      "avatar": "core/workflow/template/ifelse",
+      "flowNodeType": "ifElseNode",
+      "showStatus": true,
+      "position": {
+        "x": 20025,
+        "y": -555
+      },
+      "inputs": [
+        {
+          "key": "ifElseList",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": [
+            {
+              "condition": "AND",
+              "list": [
+                {
+                  "variable": [
+                    "procOrderRes1",
+                    "all_success"
+                  ],
+                  "condition": "equalTo",
+                  "value": "true",
+                  "valueType": "input"
+                }
+              ]
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "ifElseResult",
+          "key": "ifElseResult",
+          "label": "workflow:judgment_result",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": "",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "sumTotalMap",
+      "name": "代码运行：累加总支付金额",
+      "intro": "从累积映射中累加所有成功订单的totalAmount",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 21780,
+        "y": -825
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "workflow:these_variables_will_be_input_parameters_for_code_execution",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "py",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "import json\n\ndef main(cumulativeReqRespMap):\n    try:\n        mapping = json.loads(cumulativeReqRespMap) if isinstance(cumulativeReqRespMap, str) else cumulativeReqRespMap\n    except:\n        mapping = []\n    total = 0.0\n    for pair in mapping:\n        resp_str = pair.get('response', '')\n        try:\n            resp = json.loads(resp_str) if isinstance(resp_str, str) else resp_str\n        except:\n            continue\n        if resp.get('code') == 200:\n            total += float(resp.get('data', {}).get('totalAmount', 0))\n    return {\"totalPayAmount\": total}",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "cumulativeReqRespMap",
+          "label": "cumulativeReqRespMap",
+          "required": true,
+          "value": [
+            "VARIABLE_NODE_ID",
+            "cumulativeReqRespMap"
+          ],
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "workflow:full_response_data",
+          "valueType": "object",
+          "type": "static",
+          "description": ""
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "workflow:error_text",
+          "valueType": "string",
+          "type": "error",
+          "description": ""
+        },
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": "",
+          "customFieldConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": false
+          },
+          "description": "将代码中 return 的对象作为输出，传递给后续的节点。变量名需要对应 return 的 key",
+          "valueDesc": ""
+        },
+        {
+          "id": "totalPayAmount",
+          "type": "dynamic",
+          "key": "totalPayAmount",
+          "valueType": "number",
+          "label": "totalPayAmount",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "genPayLink5",
+      "name": "文本内容提取：生成携程支付链接",
+      "intro": "可从文本中提取指定的数据，例如：sql语句、搜索关键词、代码等",
+      "avatar": "core/workflow/template/extractJson",
+      "flowNodeType": "contentExtract",
+      "showStatus": true,
+      "position": {
+        "x": 22605,
+        "y": -1005
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "selectLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "required": true,
+          "valueType": "string",
+          "llmModelType": "extractFields",
+          "value": "qwen3-max",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "string",
+          "label": "workflow:extraction_requirements_description",
+          "description": "workflow:extraction_requirements_description_detail",
+          "placeholder": "workflow:extraction_requirements_placeholder",
+          "value": "根据所有成功的订单信息（从累积映射中提取code=200的行程），生成一份完整的待支付行程汇总，按行程时间先后顺序输出，并计算总的待支付金额，最后附上支付链接。输出到payment_info字段。\n待支付的行程信息必须严格与累计订单映射里code=200的行程一一准确对应，不能多也不能少\n格式示例：\n“### 您的订单汇总：\n...### 2026年1月1日  周一\n**高铁**\n【订单编号】：\n【车次编号】：\n【高铁站】：出发站 ——> 到达站\n【时间】：发车时间 - 到达时间（行程时长）\n【座位类型】：\n【价格】：\n...\n**酒店**\n【订单编号】：\n【酒店】：酒店名称  房间类型\n【时间】：入住日期 - 离店日期\n【价格】：\n...\n### 2026年1月2日  周二\n**飞机**\n【订单编号】：\n【航班】：航班编号  航班公司  舱位\n【机场】：出发机场 ——> 到达机场\n【时间】：起飞时间 - 到达时间（航程时长）\n【价格】：\n...\n**总待支付金额：¥XXXX**\n请点击链接完成支付：https://my.ctrip.com/myinfo/all\n”",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 6,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "content",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "label": "workflow:text_to_extract",
+          "required": true,
+          "valueType": "string",
+          "toolDescription": "需要检索的内容",
+          "value": "当前时间：{{$yzEHzZ8XMk6YMKxk.time$}}\n累计订单映射：{{$VARIABLE_NODE_ID.cumulativeReqRespMap$}}\n待支付总金额：{{$sumTotalMap.totalPayAmount$}}\nAPI文档：{{$o38sEiEuwE27okNx.quoteQA$}}\n待支付链接：“https://my.ctrip.com/myinfo/all”",
+          "selectedTypeIndex": 1,
+          "debugLabel": ""
+        },
+        {
+          "key": "extractKeys",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "any",
+          "description": "workflow:target_fields_description",
+          "value": [
+            {
+              "valueType": "string",
+              "required": true,
+              "defaultValue": "",
+              "desc": "支付信息",
+              "key": "payment_info",
+              "enum": ""
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "success",
+          "key": "success",
+          "label": "workflow:full_field_extraction",
+          "required": true,
+          "description": "提取字段全部填充时返回 true （模型提取或使用默认值均属于成功）",
+          "valueType": "boolean",
+          "type": "static"
+        },
+        {
+          "id": "fields",
+          "key": "fields",
+          "label": "workflow:complete_extraction_result",
+          "required": true,
+          "description": "一个 JSON 字符串，例如：{\"name:\":\"YY\",\"Time\":\"2023/7/2 18:00\"}",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "description": ""
+        },
+        {
+          "id": "payment_info",
+          "key": "payment_info",
+          "label": "提取结果-payment_info",
+          "valueType": "string",
+          "type": "static"
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "replyPay6",
+      "name": "指定回复：输出支付链接",
+      "intro": "该模块可以直接回复一段指定的内容。常用于引导、提示。非字符串内容传入时，会转成字符串进行输出。",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 23415,
+        "y": -540
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "isRichText": false,
+          "maxLength": 100000,
+          "label": "common:core.module.input.label.Response content",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content",
+          "value": "{{$genPayLink5.payment_info$}}",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "notifyFail3",
+      "name": "用户选择：下单失败通知",
+      "intro": "该模块可配置多个选项，以供对话时选择。不同选项可导向不同工作流支线",
+      "avatar": "core/workflow/template/userSelect",
+      "flowNodeType": "userSelect",
+      "position": {
+        "x": 21030,
+        "y": 225
+      },
+      "inputs": [
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "app:workflow.select_description",
+          "description": "app:workflow.select_description_tip",
+          "placeholder": "app:workflow.select_description_placeholder",
+          "value": "{{$procOrderRes1.message$}}",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "custom",
+            "reference"
+          ],
+          "selectedTypeIndex": 0,
+          "valueType": "arrayString",
+          "label": "app:workflow.select_options_mode_label",
+          "debugLabel": "",
+          "toolDescription": "",
+          "key": "userSelectOptions",
+          "value": [
+            {
+              "value": "重新搜索行程",
+              "key": "retry"
+            },
+            {
+              "value": "取消",
+              "key": "cancel"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "selectResult",
+          "key": "selectResult",
+          "required": true,
+          "label": "app:workflow.select_result",
+          "valueType": "string",
+          "type": "static",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "updTravel4",
+      "name": "变量更新：重置失败行程状态",
+      "intro": "用于失败行程重试时重置相关变量",
+      "avatar": "core/workflow/template/variableUpdate",
+      "flowNodeType": "variableUpdate",
+      "showStatus": false,
+      "position": {
+        "x": 21780,
+        "y": 210
+      },
+      "inputs": [
+        {
+          "key": "updateList",
+          "valueType": "any",
+          "label": "",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": [
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "tXN5aOWA"
+              ],
+              "value": [
+                "procOrderRes1",
+                "new_travelList"
+              ],
+              "valueType": "object",
+              "renderType": "reference"
+            },
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "gyzd0Pn5"
+              ],
+              "value": [
+                "",
+                "0"
+              ],
+              "valueType": "number",
+              "renderType": "input"
+            },
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "bcDzFro0"
+              ],
+              "value": [
+                "",
+                ""
+              ],
+              "valueType": "arrayString",
+              "renderType": "input"
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "yzEHzZ8XMk6YMKxk",
+      "name": "获取当前时间：下单时间",
+      "intro": "获取当前时间",
+      "avatar": "https://59.37.133.113:38443/fastgpt-public/system/plugin/tools/getTime/logo",
+      "flowNodeType": "tool",
+      "showStatus": true,
+      "position": {
+        "x": 21030,
+        "y": -495
+      },
+      "version": "",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "time",
+          "type": "static",
+          "key": "time",
+          "valueType": "string",
+          "label": "时间",
+          "description": "当前时间"
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text"
+        }
+      ],
+      "pluginId": "systemTool-getTime",
+      "toolConfig": {
+        "systemTool": {
+          "toolId": "systemTool-getTime"
+        }
+      },
+      "catchError": false
+    },
+    {
+      "nodeId": "wSR4h0TwYSoybd6d",
+      "name": "指定回复：确认行程信息",
+      "intro": "该模块可以直接回复一段指定的内容。常用于引导、提示。非字符串内容传入时，会转成字符串进行输出。",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 14805,
+        "y": 270
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "isRichText": false,
+          "maxLength": 100000,
+          "label": "common:core.module.input.label.Response content",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content",
+          "value": "正在为您确认行程信息，请稍候...",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "cWHgpO4DMn3wroMw",
+      "name": "指定回复：下单",
+      "intro": "该模块可以直接回复一段指定的内容。常用于引导、提示。非字符串内容传入时，会转成字符串进行输出。",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 16785,
+        "y": 480
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "isRichText": false,
+          "maxLength": 100000,
+          "label": "common:core.module.input.label.Response content",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content",
+          "value": "正在为您下单，请稍候...",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "ipupgjNfbMZQsovA",
+      "name": "指定回复：生成链接",
+      "intro": "该模块可以直接回复一段指定的内容。常用于引导、提示。非字符串内容传入时，会转成字符串进行输出。",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 21780,
+        "y": -1380
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "isRichText": false,
+          "maxLength": 100000,
+          "label": "common:core.module.input.label.Response content",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content",
+          "value": "正在为您出订单，请稍候...",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "csQlifV4xRbU8O1z",
+      "name": "文本内容提取：生成行程确认信息",
+      "intro": "可从文本中提取指定的数据，例如：sql语句、搜索关键词、代码等",
+      "avatar": "core/workflow/template/extractJson",
+      "flowNodeType": "contentExtract",
+      "showStatus": true,
+      "position": {
+        "x": 14805,
+        "y": -1026
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "selectLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "required": true,
+          "valueType": "string",
+          "llmModelType": "extractFields",
+          "value": "qwen3-max",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "string",
+          "label": "workflow:extraction_requirements_description",
+          "description": "workflow:extraction_requirements_description_detail",
+          "placeholder": "workflow:extraction_requirements_placeholder",
+          "value": "整合用户所选的行程信息，输出一段让用户确认的消息到confirm_info字段\n要求：\n- 用户行程确认信息必须严格与用户所选的行程信息一一准确对应，不能多也不能少\n- 以出发日期、入住日期为基准对行程的时间进行先后排序；\n- 把一些数据转换成用户能看懂的表达，例如cabinType的值economy转换成经济舱；timeRange的值[8，12]转换成8点到12点\n- 以用户确认行程的角度，一些不必要的参数则不需要提及，例如剩余票数等\n信息模板：\n“\n请确认您的行程信息：\n### 2026年1月1日  周一\n**高铁**\n【车次编号】：\n【出发站】：\n【到达站】：\n【出发时间】：\n【到达时间】：\n【座位类型】：\n【价格】：\n**酒店**\n【酒店名称】：\n【酒店地址】：\n【房型】：\n【入住日期】：\n【退房日期】：\n【价格】：\n### 2026年1月2日  周二\n**飞机**\n【航班编号】：\n【航空公司】：\n【出发机场】：\n【到达机场】：\n【出发时间】：\n【到达时间】：\n【舱位类型】：\n【价格】：\n”",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 6,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "content",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "label": "workflow:text_to_extract",
+          "required": true,
+          "valueType": "string",
+          "toolDescription": "需要检索的内容",
+          "value": "用户所选行程信息：{{$VARIABLE_NODE_ID.bcDzFro0$}}",
+          "selectedTypeIndex": 1,
+          "debugLabel": ""
+        },
+        {
+          "key": "extractKeys",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "any",
+          "description": "workflow:target_fields_description",
+          "value": [
+            {
+              "valueType": "string",
+              "required": true,
+              "defaultValue": "",
+              "desc": "用户行程确认信息",
+              "key": "confirm_info",
+              "enum": ""
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "success",
+          "key": "success",
+          "label": "workflow:full_field_extraction",
+          "required": true,
+          "description": "提取字段全部填充时返回 true （模型提取或使用默认值均属于成功）",
+          "valueType": "boolean",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "fields",
+          "key": "fields",
+          "label": "workflow:complete_extraction_result",
+          "required": true,
+          "description": "一个 JSON 字符串，例如：{\"name:\":\"YY\",\"Time\":\"2023/7/2 18:00\"}",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "confirm_info",
+          "key": "confirm_info",
+          "label": "提取结果-confirm_info",
+          "valueType": "string",
+          "type": "static"
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "hTZBnC2cqAoI08au",
+      "name": "用户选择：确认行程",
+      "intro": "该模块可配置多个选项，以供对话时选择。不同选项可导向不同工作流支线",
+      "avatar": "core/workflow/template/userSelect",
+      "flowNodeType": "userSelect",
+      "position": {
+        "x": 15585,
+        "y": -711.5
+      },
+      "inputs": [
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "app:workflow.select_description",
+          "description": "app:workflow.select_description_tip",
+          "placeholder": "app:workflow.select_description_placeholder",
+          "value": "{{$csQlifV4xRbU8O1z.confirm_info$}}",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "custom",
+            "reference"
+          ],
+          "selectedTypeIndex": 0,
+          "valueType": "arrayString",
+          "label": "app:workflow.select_options_mode_label",
+          "debugLabel": "",
+          "toolDescription": "",
+          "key": "userSelectOptions",
+          "value": [
+            {
+              "value": "确认",
+              "key": "option1"
+            },
+            {
+              "value": "重新选择",
+              "key": "option2"
+            },
+            {
+              "value": "重新搜索",
+              "key": "option3"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "selectResult",
+          "key": "selectResult",
+          "required": true,
+          "label": "app:workflow.select_result",
+          "valueType": "string",
+          "type": "static",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "kAehFt2zQ3iSMcEc",
+      "name": "文本拼接：拼接多轮对话",
+      "intro": "可对固定或传入的文本进行加工后输出，非字符串类型数据最终会转成字符串类型。",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 4890,
+        "y": 842
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "{{$VARIABLE_NODE_ID.iYR3JTh8$}}\n追问：{{$dc6BPZN8RVJi7zrp.guOpxIU9HBO0dAW0$}}\n用户回答：{{$p8BwR4dFcKD1GCZk.answer$}}",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "valueDesc": "",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "r7Sn8T1be3FrUuFu",
+      "name": "变量更新：更新多轮对话",
+      "intro": "可以更新指定节点的输出值或更新全局变量",
+      "avatar": "core/workflow/template/variableUpdate",
+      "flowNodeType": "variableUpdate",
+      "showStatus": false,
+      "position": {
+        "x": 5565,
+        "y": 904.5
+      },
+      "inputs": [
+        {
+          "key": "updateList",
+          "valueType": "any",
+          "label": "",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": [
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "iYR3JTh8"
+              ],
+              "value": [
+                "kAehFt2zQ3iSMcEc",
+                "system_text"
+              ],
+              "valueType": "string",
+              "renderType": "reference"
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "o38sEiEuwE27okNx",
+      "name": "知识库检索：下单接口",
+      "intro": "通过标准检索或多轮智能检索，从”知识库”中查找与问题相关的参考内容",
+      "avatar": "core/workflow/template/datasetSearch",
+      "flowNodeType": "datasetSearchNode",
+      "showStatus": true,
+      "position": {
+        "x": 16245,
+        "y": -750
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "datasets",
+          "renderTypeList": [
+            "selectDataset",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.Select dataset",
+          "value": [],
+          "valueType": "selectDataset",
+          "required": true,
+          "valueDesc": "{\n  datasetId: string;\n}[]",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "similarity",
+          "renderTypeList": [
+            "selectDatasetParamsModal"
+          ],
+          "label": "",
+          "value": 0.4,
+          "valueType": "number",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "limit",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": 12000,
+          "valueType": "number",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "searchMode",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "embedding",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "embeddingWeight",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "value": 0.5,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "usingReRank",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "rerankModel",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": "",
+          "value": "bge-reranker-v2-m3"
+        },
+        {
+          "key": "rerankMethod",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "content",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "rerankWeight",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "value": 0.5,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "datasetSearchUsingExtensionQuery",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "datasetSearchExtensionModel",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": "",
+          "value": "Qwen3-Next-80B-A3B-Instruct-FP8"
+        },
+        {
+          "key": "datasetSearchExtensionBg",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "authTmbId",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "需要检索的内容",
+          "required": true,
+          "value": "高铁、机票、酒店的下单接口",
+          "debugLabel": "",
+          "selectedTypeIndex": 1
+        },
+        {
+          "key": "collectionFilterMatch",
+          "renderTypeList": [
+            "off",
+            "tagFilterConfig",
+            "reference"
+          ],
+          "label": "workflow:collection_metadata_filter",
+          "valueType": "string",
+          "isPro": true,
+          "description": "workflow:filter_description",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "generateSqlModel",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "common:search_model",
+          "value": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "retrievalMode",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "workflow:agentic_search_retrieval_mode",
+          "valueType": "string",
+          "value": "standard",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "agenticSearchLLMModel",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "workflow:agentic_search_llm_model",
+          "valueType": "string",
+          "value": "",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "agenticSearchRerankModel",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "workflow:agentic_search_rerank_model",
+          "valueType": "string",
+          "value": "",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "agenticSearchReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "workflow:agentic_search_reasoning",
+          "valueType": "boolean",
+          "value": true,
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "quoteQA",
+          "key": "quoteQA",
+          "label": "common:core.module.Dataset quote.label",
+          "description": "特殊数组格式，搜索结果为空时，返回空数组。",
+          "type": "static",
+          "valueType": "datasetQuote",
+          "valueDesc": "{\n  id: string;\n  datasetId: string;\n  collectionId: string;\n  sourceName: string;\n  sourceId?: string;\n  q: string;\n  a: string\n}[]"
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "ps5IzXKXEKJi4yHq",
+      "name": "HTTP 请求：定位信息",
+      "intro": "可以发出一个 HTTP 请求，实现更为复杂的操作（联网搜索、数据库查询等）",
+      "avatar": "core/workflow/template/httpRequest",
+      "flowNodeType": "httpRequest468",
+      "showStatus": true,
+      "position": {
+        "x": 495,
+        "y": -450
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "common:core.module.input.description.HTTP Dynamic Input",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "deprecated": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpMethod",
+          "renderTypeList": [
+            "custom"
+          ],
+          "valueType": "string",
+          "label": "",
+          "value": "GET",
+          "required": true,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpTimeout",
+          "renderTypeList": [
+            "custom"
+          ],
+          "valueType": "number",
+          "label": "",
+          "value": 30,
+          "min": 5,
+          "max": 600,
+          "required": true,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpReqUrl",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "string",
+          "label": "",
+          "description": "common:core.module.input.description.Http Request Url",
+          "placeholder": "https://api.ai.com/getInventory",
+          "required": false,
+          "value": "https://apis.map.qq.com/ws/location/v1/ip",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_header_secret",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "object",
+          "label": "",
+          "required": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpHeader",
+          "renderTypeList": [
+            "custom"
+          ],
+          "valueType": "any",
+          "value": [],
+          "label": "",
+          "description": "common:core.module.input.description.Http Request Header",
+          "placeholder": "common:core.module.input.description.Http Request Header",
+          "required": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpParams",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "value": [
+            {
+              "key": "key",
+              "type": "string",
+              "value": "YBWBZ-IIHLT-RQ7XA-LPJLM-CWGU6-J6BOY"
+            }
+          ],
+          "label": "",
+          "required": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpJsonBody",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "value": "",
+          "label": "",
+          "required": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpFormBody",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "value": [],
+          "label": "",
+          "required": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpContentType",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "string",
+          "value": "json",
+          "label": "",
+          "required": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "httpRawResponse",
+          "key": "httpRawResponse",
+          "required": true,
+          "label": "workflow:raw_response",
+          "description": "HTTP请求的原始响应。只能接受字符串或JSON类型响应数据。",
+          "valueType": "any",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "workflow:error_text",
+          "valueType": "string",
+          "type": "error",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": "输出字段提取",
+          "customFieldConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": false
+          },
+          "description": "可以通过 JSONPath 语法来提取响应值中的指定字段",
+          "valueDesc": ""
+        },
+        {
+          "id": "yp1pQW",
+          "type": "dynamic",
+          "key": "$.result.ad_info.city",
+          "label": "$.result.ad_info.city",
+          "valueType": "string",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "uT6Pal",
+          "type": "dynamic",
+          "key": "$.result.ad_info.district",
+          "label": "$.result.ad_info.district",
+          "valueType": "string",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "znQxEsjoLqZCHydy",
+      "name": "文本拼接：定位信息",
+      "intro": "可对固定或传入的文本进行加工后输出，非字符串类型数据最终会转成字符串类型。",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 1230,
+        "y": -131
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "placeholder": "workflow:input_variable_list",
+          "value": "{{$ps5IzXKXEKJi4yHq.yp1pQW$}}{{$ps5IzXKXEKJi4yHq.uT6Pal$}}",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "valueDesc": "",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "resrchFrm01",
+      "name": "表单输入：重新搜索想法",
+      "intro": "该模块可以配置多种输入，引导用户输入特定内容。",
+      "avatar": "core/workflow/template/formInput",
+      "flowNodeType": "formInput",
+      "position": {
+        "x": 17535,
+        "y": 900
+      },
+      "inputs": [
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "app:workflow.select_description",
+          "description": "app:workflow.input_description_tip",
+          "placeholder": "app:workflow.form_input_description_placeholder",
+          "value": "请输入您需要修改或补充的差旅需求，例如：出发时间改成下午、增加酒店需求、预算控制在500以内等。",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "custom"
+          ],
+          "valueType": "any",
+          "label": "",
+          "key": "userInputForms",
+          "value": [
+            {
+              "type": "input",
+              "key": "修改或补充的想法",
+              "label": "修改或补充的想法",
+              "valueType": "string",
+              "description": "",
+              "required": true,
+              "defaultValue": "",
+              "maxLength": ""
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "formInputResult",
+          "key": "formInputResult",
+          "required": true,
+          "label": "workflow:form_input_result",
+          "description": "一个包含完整结果的对象",
+          "valueType": "object",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "修改或补充的想法",
+          "valueType": "string",
+          "key": "修改或补充的想法",
+          "label": "修改或补充的想法",
+          "type": "static"
+        }
+      ]
+    },
+    {
+      "nodeId": "resrchTxt01",
+      "name": "文本拼接：拼接重新搜索内容",
+      "intro": "可对固定或传入的文本进行加工后输出，非字符串类型数据最终会转成字符串类型。",
+      "avatar": "core/workflow/template/textConcat",
+      "flowNodeType": "textEditor",
+      "position": {
+        "x": 19035,
+        "y": 900
+      },
+      "inputs": [
+        {
+          "key": "system_textareaInput",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "valueType": "string",
+          "required": true,
+          "label": "workflow:concatenation_text",
+          "value": "用户原始确认的行程信息：{{$csQlifV4xRbU8O1z.confirm_info$}}\n修改或补充的想法：{{$resrchFrm01.修改或补充的想法$}}\n==========分割线==========\nAPI文档检索结果：{{$pPsTIbcnyYBA3D6j.quoteQA$}}",
+          "placeholder": "workflow:input_variable_list",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "workflow:concatenation_result",
+          "type": "static",
+          "valueType": "string",
+          "valueDesc": "",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "resrchRst01",
+      "name": "变量更新：重置搜索状态",
+      "intro": "可以更新指定节点的输出值或更新全局变量",
+      "avatar": "core/workflow/template/variableUpdate",
+      "flowNodeType": "variableUpdate",
+      "showStatus": false,
+      "position": {
+        "x": 20535,
+        "y": 900
+      },
+      "inputs": [
+        {
+          "key": "updateList",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": [
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "reSrchContent"
+              ],
+              "value": [
+                "resrchTxt01",
+                "system_text"
+              ],
+              "valueType": "string",
+              "renderType": "reference"
+            },
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "gyzd0Pn5"
+              ],
+              "value": [
+                "",
+                "0"
+              ],
+              "valueType": "number",
+              "renderType": "input"
+            },
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "bcDzFro0"
+              ],
+              "value": [
+                "",
+                "[]"
+              ],
+              "valueType": "arrayString",
+              "renderType": "input"
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "resrchExt01",
+      "name": "文本内容提取：重新搜索整合API结果",
+      "intro": "可从文本中提取指定的数据，例如：sql语句、搜索关键词、代码等",
+      "avatar": "core/workflow/template/extractJson",
+      "flowNodeType": "contentExtract",
+      "showStatus": true,
+      "position": {
+        "x": 22035,
+        "y": 1200
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "selectLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "required": true,
+          "valueType": "string",
+          "llmModelType": "extractFields",
+          "value": "qwen3-max",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "string",
+          "label": "workflow:extraction_requirements_description",
+          "description": "workflow:extraction_requirements_description_detail",
+          "placeholder": "workflow:extraction_requirements_placeholder",
+          "value": "【背景】模拟数据生成提取助手\n【要求】根据用户确认的行程信息，结合高铁车次搜索接口、机票航班搜索接口、酒店搜索接口的API文档说明，生成模拟JSON数据并提取到travelList字段\n- **格式参考模板，注意：模板只能参考格式，严禁照抄搬运内容**\n- **每个行程都模拟生成3个推荐选项，用来让用户选择，注意不是非要生成三个行程，具体行程数量以用户确认的行程信息为准**\n- **生成的行程必须与用户确认的行程保持一致，不能多也不能少，例如：如果用户确认的行程没有坐高铁，就不要生成高铁行程的模拟数据；如果用户确认的行程里酒店的行程只有一个，就不要生成多余的酒店行程**\n- **当用户需要坐高铁且只提供了出发站、到达站，而高铁搜索接口里有价格等其他数据，则在保持出发站、到达站这些用户确定的行程信息的前提下，模拟生成价格等其他数据**\n**【必须严格遵守】：JSON数据的顺序必须以行程的出发日期、入住日期为基准进行时间先后排序排序，例如酒店入住日期那天是酒店行程，退房日期不是单独的行程**\n格式参考模板（只供格式参考，非用户行程）：\n“\n{\n  \"travel\": [\n    {\n      \"date\": \"2026年5月3日 周六\",\n      \"type\": \"flight\",\n      \"title\": \"航班信息\",\n      \"recommendations\": [\n        {\n          \"option\": \"\n          【航班编号】：CZ3501\n          【航空公司】：南方航空\n          【出发机场】：广州白云国际机场（CAN）\n          【到达机场】：上海浦东国际机场（PVG）\n          【出发时间】：2026-05-03 08:00\n          【到达时间】：2026-05-03 10:15\n          【飞行时长】：2小时15分\n          【舱位】：经济舱\n          【票价】：1180元\n          【剩余座位】：22\n          【推荐理由】：早班航班，准时高效，适合当日抵达后直接前往张江办公，且为南方航空主力航线，准点率高。\",\n          \"data\": \" {\n          \"flightId\": \"F001\",\n          \"flightNo\": \"CZ3501\",\n          \"airline\": \"南方航空\",\n          \"fromAirport\": \"广州白云国际机场（CAN）\",\n          \"toAirport\": \"上海浦东国际机场（PVG）\",\n          \"departureTime\": \"2026-05-03 08:00:00\",\n          \"arriveTime\": \"2026-05-03 10:15:00\",\n          \"duration\": \"2小时15分\",\n          \"cabinType\": \"经济舱\",\n          \"price\": 1180.0,\n          \"leftSeat\": 22,\n          \"stopover\": false\n          }\"\n        },\n      ...\n      ]\n    }\n  ]\n}\n”\n【JSON说明】：\n- option：将搜索接口对应JSON数据转译成用户看得懂的行程信息选项\n- data：高铁车次搜索接口或机票航班搜索接口或酒店搜索接口对应的数据\n- type：train/flight/hotel\n- title：高铁车次/航班信息/酒店信息",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 6,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "content",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "label": "workflow:text_to_extract",
+          "required": true,
+          "valueType": "string",
+          "toolDescription": "需要检索的内容",
+          "value": "{{$VARIABLE_NODE_ID.reSrchContent$}}",
+          "selectedTypeIndex": 1,
+          "debugLabel": ""
+        },
+        {
+          "key": "extractKeys",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "any",
+          "description": "workflow:target_fields_description",
+          "value": [
+            {
+              "valueType": "string",
+              "required": true,
+              "defaultValue": "",
+              "desc": "行程信息",
+              "key": "travelList",
+              "enum": ""
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "re_success",
+          "key": "success",
+          "label": "workflow:full_field_extraction",
+          "required": true,
+          "description": "提取字段全部填充时返回 true （模型提取或使用默认值均属于成功）",
+          "valueType": "boolean",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "re_fields",
+          "key": "fields",
+          "label": "workflow:complete_extraction_result",
+          "required": true,
+          "description": "一个 JSON 字符串，例如：{\"name:\":\"YY\",\"Time\":\"2023/7/2 18:00\"}",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "re_system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "re_iXwdjqGTDafMNS9u",
+          "key": "travelList",
+          "label": "提取结果-travelList",
+          "valueType": "string",
+          "type": "static"
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "resrchPrs01",
+      "name": "代码运行：解析重新搜索JSON",
+      "intro": "执行一段简单的脚本代码，通常用于进行复杂的数据处理。",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 23535,
+        "y": 1200
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "workflow:these_variables_will_be_input_parameters_for_code_execution",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "py",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "import json\nimport re\n\ndef main(travelList):\n    # 兼容输入为字典且包含'travelList'键的情况\n    if isinstance(travelList, dict) and 'travelList' in travelList:\n        travelList = travelList['travelList']\n    if isinstance(travelList, str):\n        try:\n            new_travelList = json.loads(travelList)\n        except json.JSONDecodeError:\n            # 转义控制字符后重试\n            cleaned = re.sub(r'[\\x00-\\x1f]', lambda m: '\\\\u{:04x}'.format(ord(m.group(0))), travelList)\n            new_travelList = json.loads(cleaned)\n    else:\n        new_travelList = travelList\n    return {\n        \"new_travelList\": new_travelList\n    }",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "travelList",
+          "label": "travelList",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "resrchExt01",
+            "re_iXwdjqGTDafMNS9u"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "re_system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "workflow:full_response_data",
+          "valueType": "object",
+          "type": "static",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "re_error",
+          "key": "error",
+          "label": "workflow:error_text",
+          "valueType": "string",
+          "type": "error",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "re_system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": "",
+          "customFieldConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": false
+          },
+          "description": "将代码中 return 的对象作为输出，传递给后续的节点。变量名需要对应 return 的 key",
+          "valueDesc": ""
+        },
+        {
+          "id": "re_new_travelList",
+          "type": "dynamic",
+          "key": "new_travelList",
+          "valueType": "object",
+          "label": "new_travelList",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "catchError": true
+    },
+    {
+      "nodeId": "resrchUpd01",
+      "name": "变量更新：更新重新搜索行程列表",
+      "intro": "可以更新指定节点的输出值或更新全局变量",
+      "avatar": "core/workflow/template/variableUpdate",
+      "flowNodeType": "variableUpdate",
+      "showStatus": false,
+      "position": {
+        "x": 25035,
+        "y": 1200
+      },
+      "inputs": [
+        {
+          "key": "updateList",
+          "valueType": "any",
+          "label": "",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "value": [
+            {
+              "variable": [
+                "VARIABLE_NODE_ID",
+                "tXN5aOWA"
+              ],
+              "value": [
+                "resrchPrs01",
+                "re_new_travelList"
+              ],
+              "valueType": "arrayObject",
+              "renderType": "reference"
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "ansRecData01",
+      "name": "指定回复：推荐数据JSON",
+      "intro": "输出结构化数据供前端渲染",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 9555,
+        "y": -1237.5
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "isRichText": false,
+          "maxLength": 100000,
+          "label": "common:core.module.input.label.Response content",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content",
+          "value": "{{$wNljmcUWTSlGVZTq.dataJson01$}}",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "ansConfirm01",
+      "name": "指定回复：确认信息",
+      "intro": "输出结构化数据供前端渲染",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 4905,
+        "y": -420
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "isRichText": false,
+          "maxLength": 100000,
+          "label": "common:core.module.input.label.Response content",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content",
+          "value": "{{$nqCXO4Dv83crXkLT.iUPRdp4AdWgPzs6u$}}",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "ansFinalConfirm01",
+      "name": "指定回复：最终确认数据",
+      "intro": "输出结构化数据供前端渲染",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 15195,
+        "y": -868
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "isRichText": false,
+          "maxLength": 100000,
+          "label": "common:core.module.input.label.Response content",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content",
+          "value": "{{$csQlifV4xRbU8O1z.confirm_info$}}",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "ansOrderResult01",
+      "name": "指定回复：下单结果JSON",
+      "intro": "输出结构化数据供前端渲染",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 19627,
+        "y": -720
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "isRichText": false,
+          "maxLength": 100000,
+          "label": "common:core.module.input.label.Response content",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content",
+          "value": "{{$procOrderRes1.dataJson02$}}",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "pPsTIbcnyYBA3D6j",
+      "target": "rkj6w7ODvvJ4RXYr",
+      "sourceHandle": "pPsTIbcnyYBA3D6j-source-right",
+      "targetHandle": "rkj6w7ODvvJ4RXYr-target-left"
+    },
+    {
+      "source": "rsLk89CloSLRMbEu",
+      "target": "nEOIwcgjvdSsCJLM",
+      "sourceHandle": "rsLk89CloSLRMbEu-source-option2",
+      "targetHandle": "nEOIwcgjvdSsCJLM-target-left"
+    },
+    {
+      "source": "rsLk89CloSLRMbEu",
+      "target": "tnYWy98LG2MrlGP0",
+      "sourceHandle": "rsLk89CloSLRMbEu-source-option1",
+      "targetHandle": "tnYWy98LG2MrlGP0-target-left"
+    },
+    {
+      "source": "nEOIwcgjvdSsCJLM",
+      "target": "dc6BPZN8RVJi7zrp",
+      "sourceHandle": "nEOIwcgjvdSsCJLM-source-right",
+      "targetHandle": "dc6BPZN8RVJi7zrp-target-left"
+    },
+    {
+      "source": "dc6BPZN8RVJi7zrp",
+      "target": "sehnZdNJjj20ee69",
+      "sourceHandle": "dc6BPZN8RVJi7zrp-source-right",
+      "targetHandle": "sehnZdNJjj20ee69-target-left"
+    },
+    {
+      "source": "sehnZdNJjj20ee69",
+      "target": "p8BwR4dFcKD1GCZk",
+      "sourceHandle": "sehnZdNJjj20ee69-source-ELSE",
+      "targetHandle": "p8BwR4dFcKD1GCZk-target-left"
+    },
+    {
+      "source": "cdxdfnofTndGaNsP",
+      "target": "dc6BPZN8RVJi7zrp",
+      "sourceHandle": "cdxdfnofTndGaNsP-source-right",
+      "targetHandle": "dc6BPZN8RVJi7zrp-target-left"
+    },
+    {
+      "source": "sehnZdNJjj20ee69",
+      "target": "nqCXO4Dv83crXkLT",
+      "sourceHandle": "sehnZdNJjj20ee69-source-IF",
+      "targetHandle": "nqCXO4Dv83crXkLT-target-left"
+    },
+    {
+      "source": "tnYWy98LG2MrlGP0",
+      "target": "vLs8u8KSvoWrLxIr",
+      "sourceHandle": "tnYWy98LG2MrlGP0-source-right",
+      "targetHandle": "vLs8u8KSvoWrLxIr-target-left"
+    },
+    {
+      "source": "zLMK918v8vgp3zO4",
+      "target": "feant8Ea4gPCQbTx",
+      "sourceHandle": "zLMK918v8vgp3zO4-source-ref_default",
+      "targetHandle": "feant8Ea4gPCQbTx-target-left"
+    },
+    {
+      "source": "feant8Ea4gPCQbTx",
+      "target": "fgemXyA7uKC0KjGf",
+      "sourceHandle": "feant8Ea4gPCQbTx-source-right",
+      "targetHandle": "fgemXyA7uKC0KjGf-target-left"
+    },
+    {
+      "source": "fgemXyA7uKC0KjGf",
+      "target": "wNljmcUWTSlGVZTq",
+      "sourceHandle": "fgemXyA7uKC0KjGf-source-IF",
+      "targetHandle": "wNljmcUWTSlGVZTq-target-left"
+    },
+    {
+      "source": "fgemXyA7uKC0KjGf",
+      "target": "ohVPhtB1Ae6KQPZM",
+      "sourceHandle": "fgemXyA7uKC0KjGf-source-ELSE",
+      "targetHandle": "ohVPhtB1Ae6KQPZM-target-left"
+    },
+    {
+      "source": "ohVPhtB1Ae6KQPZM",
+      "target": "sAq8XSbJU9pK7duQ",
+      "sourceHandle": "ohVPhtB1Ae6KQPZM-source-right",
+      "targetHandle": "sAq8XSbJU9pK7duQ-target-left"
+    },
+    {
+      "source": "sAq8XSbJU9pK7duQ",
+      "target": "zSL6PG8yGthHhfeL",
+      "sourceHandle": "sAq8XSbJU9pK7duQ-source-right",
+      "targetHandle": "zSL6PG8yGthHhfeL-target-left"
+    },
+    {
+      "source": "zSL6PG8yGthHhfeL",
+      "target": "wNljmcUWTSlGVZTq",
+      "sourceHandle": "zSL6PG8yGthHhfeL-source-IF",
+      "targetHandle": "wNljmcUWTSlGVZTq-target-left"
+    },
+    {
+      "source": "uD1XhFw2CVDZW8ST",
+      "target": "qeyeReISF5tYSFvj",
+      "sourceHandle": "uD1XhFw2CVDZW8ST-source-right",
+      "targetHandle": "qeyeReISF5tYSFvj-target-left"
+    },
+    {
+      "source": "qeyeReISF5tYSFvj",
+      "target": "y38k8NO9gwY9NSba",
+      "sourceHandle": "qeyeReISF5tYSFvj-source-right",
+      "targetHandle": "y38k8NO9gwY9NSba-target-left"
+    },
+    {
+      "source": "y38k8NO9gwY9NSba",
+      "target": "wNljmcUWTSlGVZTq",
+      "sourceHandle": "y38k8NO9gwY9NSba-source-right",
+      "targetHandle": "wNljmcUWTSlGVZTq-target-left"
+    },
+    {
+      "source": "zSL6PG8yGthHhfeL",
+      "target": "bouPZ4jNRt6XAdxp",
+      "sourceHandle": "zSL6PG8yGthHhfeL-source-ELSE",
+      "targetHandle": "bouPZ4jNRt6XAdxp-target-left"
+    },
+    {
+      "source": "hTZBnC2cqAoI08au",
+      "target": "wNljmcUWTSlGVZTq",
+      "sourceHandle": "hTZBnC2cqAoI08au-source-option2",
+      "targetHandle": "wNljmcUWTSlGVZTq-target-left"
+    },
+    {
+      "source": "p8BwR4dFcKD1GCZk",
+      "target": "kAehFt2zQ3iSMcEc",
+      "sourceHandle": "p8BwR4dFcKD1GCZk-source-right",
+      "targetHandle": "kAehFt2zQ3iSMcEc-target-left"
+    },
+    {
+      "source": "448745",
+      "target": "iCunj3aUC6aIRhyJ",
+      "sourceHandle": "448745-source-right",
+      "targetHandle": "iCunj3aUC6aIRhyJ-target-left"
+    },
+    {
+      "source": "kAehFt2zQ3iSMcEc",
+      "target": "r7Sn8T1be3FrUuFu",
+      "sourceHandle": "kAehFt2zQ3iSMcEc-source-right",
+      "targetHandle": "r7Sn8T1be3FrUuFu-target-left"
+    },
+    {
+      "source": "r7Sn8T1be3FrUuFu",
+      "target": "cdxdfnofTndGaNsP",
+      "sourceHandle": "r7Sn8T1be3FrUuFu-source-right",
+      "targetHandle": "cdxdfnofTndGaNsP-target-left"
+    },
+    {
+      "source": "hTZBnC2cqAoI08au",
+      "target": "o38sEiEuwE27okNx",
+      "sourceHandle": "hTZBnC2cqAoI08au-source-option1",
+      "targetHandle": "o38sEiEuwE27okNx-target-left"
+    },
+    {
+      "source": "cAlWQpPUnvGKYeQX",
+      "target": "mergeMap",
+      "sourceHandle": "cAlWQpPUnvGKYeQX-source-right",
+      "targetHandle": "mergeMap-target-left"
+    },
+    {
+      "source": "mergeMap",
+      "target": "updCumulativeMap",
+      "sourceHandle": "mergeMap-source-right",
+      "targetHandle": "updCumulativeMap-target-left"
+    },
+    {
+      "source": "updCumulativeMap",
+      "target": "procOrderRes1",
+      "sourceHandle": "updCumulativeMap-source-right",
+      "targetHandle": "procOrderRes1-target-left"
+    },
+    {
+      "source": "chkOrdSuc2",
+      "target": "yzEHzZ8XMk6YMKxk",
+      "sourceHandle": "chkOrdSuc2-source-IF",
+      "targetHandle": "yzEHzZ8XMk6YMKxk-target-left"
+    },
+    {
+      "source": "chkOrdSuc2",
+      "target": "notifyFail3",
+      "sourceHandle": "chkOrdSuc2-source-ELSE",
+      "targetHandle": "notifyFail3-target-left"
+    },
+    {
+      "source": "notifyFail3",
+      "target": "updTravel4",
+      "sourceHandle": "notifyFail3-source-retry",
+      "targetHandle": "updTravel4-target-left"
+    },
+    {
+      "source": "updTravel4",
+      "target": "wNljmcUWTSlGVZTq",
+      "sourceHandle": "updTravel4-source-right",
+      "targetHandle": "wNljmcUWTSlGVZTq-target-left"
+    },
+    {
+      "source": "sumTotalMap",
+      "target": "genPayLink5",
+      "sourceHandle": "sumTotalMap-source-right",
+      "targetHandle": "genPayLink5-target-left"
+    },
+    {
+      "source": "genPayLink5",
+      "target": "replyPay6",
+      "sourceHandle": "genPayLink5-source-right",
+      "targetHandle": "replyPay6-target-left"
+    },
+    {
+      "source": "yzEHzZ8XMk6YMKxk",
+      "target": "ipupgjNfbMZQsovA",
+      "sourceHandle": "yzEHzZ8XMk6YMKxk-source-right",
+      "targetHandle": "ipupgjNfbMZQsovA-target-left"
+    },
+    {
+      "source": "o38sEiEuwE27okNx",
+      "target": "cWHgpO4DMn3wroMw",
+      "sourceHandle": "o38sEiEuwE27okNx-source-right",
+      "targetHandle": "cWHgpO4DMn3wroMw-target-left"
+    },
+    {
+      "source": "notifyFail3",
+      "target": "yzEHzZ8XMk6YMKxk",
+      "sourceHandle": "notifyFail3-source-cancel",
+      "targetHandle": "yzEHzZ8XMk6YMKxk-target-left"
+    },
+    {
+      "source": "iCunj3aUC6aIRhyJ",
+      "target": "ps5IzXKXEKJi4yHq",
+      "sourceHandle": "iCunj3aUC6aIRhyJ-source-right",
+      "targetHandle": "ps5IzXKXEKJi4yHq-target-left"
+    },
+    {
+      "source": "ps5IzXKXEKJi4yHq",
+      "target": "znQxEsjoLqZCHydy",
+      "sourceHandle": "ps5IzXKXEKJi4yHq-source-right",
+      "targetHandle": "znQxEsjoLqZCHydy-target-left"
+    },
+    {
+      "source": "znQxEsjoLqZCHydy",
+      "target": "pPsTIbcnyYBA3D6j",
+      "sourceHandle": "znQxEsjoLqZCHydy-source-right",
+      "targetHandle": "pPsTIbcnyYBA3D6j-target-left"
+    },
+    {
+      "source": "hTZBnC2cqAoI08au",
+      "target": "resrchFrm01",
+      "sourceHandle": "hTZBnC2cqAoI08au-source-option3",
+      "targetHandle": "resrchFrm01-target-left"
+    },
+    {
+      "source": "resrchFrm01",
+      "target": "resrchTxt01",
+      "sourceHandle": "resrchFrm01-source-right",
+      "targetHandle": "resrchTxt01-target-left"
+    },
+    {
+      "source": "resrchTxt01",
+      "target": "resrchRst01",
+      "sourceHandle": "resrchTxt01-source-right",
+      "targetHandle": "resrchRst01-target-left"
+    },
+    {
+      "source": "resrchRst01",
+      "target": "resrchExt01",
+      "sourceHandle": "resrchRst01-source-right",
+      "targetHandle": "resrchExt01-target-left"
+    },
+    {
+      "source": "resrchExt01",
+      "target": "resrchPrs01",
+      "sourceHandle": "resrchExt01-source-right",
+      "targetHandle": "resrchPrs01-target-left"
+    },
+    {
+      "source": "resrchPrs01",
+      "target": "resrchUpd01",
+      "sourceHandle": "resrchPrs01-source-right",
+      "targetHandle": "resrchUpd01-target-left"
+    },
+    {
+      "source": "resrchUpd01",
+      "target": "wNljmcUWTSlGVZTq",
+      "sourceHandle": "resrchUpd01-source-right",
+      "targetHandle": "wNljmcUWTSlGVZTq-target-left"
+    },
+    {
+      "source": "wNljmcUWTSlGVZTq",
+      "target": "ansRecData01",
+      "sourceHandle": "wNljmcUWTSlGVZTq-source-right",
+      "targetHandle": "ansRecData01-target-left"
+    },
+    {
+      "source": "ansRecData01",
+      "target": "zLMK918v8vgp3zO4",
+      "sourceHandle": "ansRecData01-source-right",
+      "targetHandle": "zLMK918v8vgp3zO4-target-left"
+    },
+    {
+      "source": "nqCXO4Dv83crXkLT",
+      "target": "ansConfirm01",
+      "sourceHandle": "nqCXO4Dv83crXkLT-source-right",
+      "targetHandle": "ansConfirm01-target-left"
+    },
+    {
+      "source": "ansConfirm01",
+      "target": "rsLk89CloSLRMbEu",
+      "sourceHandle": "ansConfirm01-source-right",
+      "targetHandle": "rsLk89CloSLRMbEu-target-left"
+    },
+    {
+      "source": "csQlifV4xRbU8O1z",
+      "target": "ansFinalConfirm01",
+      "sourceHandle": "csQlifV4xRbU8O1z-source-right",
+      "targetHandle": "ansFinalConfirm01-target-left"
+    },
+    {
+      "source": "ansFinalConfirm01",
+      "target": "hTZBnC2cqAoI08au",
+      "sourceHandle": "ansFinalConfirm01-source-right",
+      "targetHandle": "hTZBnC2cqAoI08au-target-left"
+    },
+    {
+      "source": "procOrderRes1",
+      "target": "ansOrderResult01",
+      "sourceHandle": "procOrderRes1-source-right",
+      "targetHandle": "ansOrderResult01-target-left"
+    },
+    {
+      "source": "ansOrderResult01",
+      "target": "chkOrdSuc2",
+      "sourceHandle": "ansOrderResult01-source-right",
+      "targetHandle": "chkOrdSuc2-target-left"
+    },
+    {
+      "source": "vLs8u8KSvoWrLxIr",
+      "target": "uD1XhFw2CVDZW8ST",
+      "sourceHandle": "vLs8u8KSvoWrLxIr-source-right",
+      "targetHandle": "uD1XhFw2CVDZW8ST-target-left"
+    },
+    {
+      "source": "bouPZ4jNRt6XAdxp",
+      "target": "wSR4h0TwYSoybd6d",
+      "sourceHandle": "bouPZ4jNRt6XAdxp-source-right",
+      "targetHandle": "wSR4h0TwYSoybd6d-target-left"
+    },
+    {
+      "source": "wSR4h0TwYSoybd6d",
+      "target": "csQlifV4xRbU8O1z",
+      "sourceHandle": "wSR4h0TwYSoybd6d-source-right",
+      "targetHandle": "csQlifV4xRbU8O1z-target-left"
+    },
+    {
+      "source": "cWHgpO4DMn3wroMw",
+      "target": "cAlWQpPUnvGKYeQX",
+      "sourceHandle": "cWHgpO4DMn3wroMw-source-right",
+      "targetHandle": "cAlWQpPUnvGKYeQX-target-left"
+    },
+    {
+      "source": "ipupgjNfbMZQsovA",
+      "target": "sumTotalMap",
+      "sourceHandle": "ipupgjNfbMZQsovA-source-right",
+      "targetHandle": "sumTotalMap-target-left"
+    },
+    {
+      "source": "rkj6w7ODvvJ4RXYr",
+      "target": "dc6BPZN8RVJi7zrp",
+      "sourceHandle": "rkj6w7ODvvJ4RXYr-source-right",
+      "targetHandle": "dc6BPZN8RVJi7zrp-target-left"
+    }
+  ],
+  "chatConfig": {
+    "welcomeText": "您好，我是差旅报销助手，可以告诉我出差的时间地点、酒店和交通偏好，我将自动为您订票订酒店以及报销。\n参考：我下周一从广州坐飞机去上海浦东新区张江科技园出差，周二坐高铁去北京中关村软件园，周三坐飞机回广州，酒店每晚预算300块钱以内。",
+    "variables": [
+      {
+        "type": "internal",
+        "key": "wGz5qZjq",
+        "label": "train_search",
+        "valueType": "string",
+        "description": "",
+        "required": false
+      },
+      {
+        "type": "internal",
+        "key": "guqRcBIT",
+        "label": "flight_search",
+        "valueType": "string",
+        "description": "",
+        "required": false,
+        "defaultValue": ""
+      },
+      {
+        "type": "internal",
+        "key": "hR6e41Xa",
+        "label": "hotel_search",
+        "valueType": "string",
+        "description": "",
+        "required": false,
+        "defaultValue": ""
+      },
+      {
+        "type": "internal",
+        "key": "yUsjyrym",
+        "label": "train_select",
+        "valueType": "string",
+        "description": "",
+        "required": false
+      },
+      {
+        "type": "internal",
+        "key": "iHfRGYGy",
+        "label": "flight_select",
+        "valueType": "string",
+        "description": "",
+        "required": false,
+        "defaultValue": ""
+      },
+      {
+        "type": "internal",
+        "key": "ygUC6R7f",
+        "label": "hotel_select",
+        "valueType": "string",
+        "description": "",
+        "required": false,
+        "defaultValue": ""
+      },
+      {
+        "type": "internal",
+        "key": "tXN5aOWA",
+        "label": "travelList",
+        "valueType": "object",
+        "description": "",
+        "required": false
+      },
+      {
+        "type": "internal",
+        "key": "gyzd0Pn5",
+        "label": "currentIndex",
+        "valueType": "number",
+        "description": "",
+        "required": false,
+        "defaultValue": 0
+      },
+      {
+        "type": "internal",
+        "key": "bcDzFro0",
+        "label": "selectedResults",
+        "valueType": "arrayString",
+        "description": "",
+        "required": false,
+        "defaultValue": ""
+      },
+      {
+        "type": "internal",
+        "key": "iYR3JTh8",
+        "label": "question",
+        "valueType": "string",
+        "description": "",
+        "required": false
+      },
+      {
+        "type": "internal",
+        "key": "cumulativeReqRespMap",
+        "label": "累积请求响应映射",
+        "valueType": "string",
+        "description": "存储所有下单请求与响应的映射表",
+        "required": false,
+        "defaultValue": "[]"
+      }
+    ],
+    "whisperConfig": {
+      "open": false,
+      "autoSend": true,
+      "autoTTSResponse": false
+    },
+    "scheduledTriggerConfig": {
+      "cronString": "",
+      "timezone": "Asia/Shanghai",
+      "defaultPrompt": ""
+    },
+    "_id": "69eebd368fb8aee0124531d1"
+  }
+}
